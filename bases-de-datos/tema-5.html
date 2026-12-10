@@ -1,0 +1,110 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tema 5: SQL DDL · Bases de Datos</title><style>
+:root{--bg:#f3f6fb;--hoja:#fff;--tinta:#0f1b2d;--suave:#52637a;--linea:#d7e0ec;--c:#059669;--cs:color-mix(in srgb,var(--c) 12%,var(--hoja))}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--hoja:#131c2e;--tinta:#e8eef8;--suave:#9aabc4;--linea:#25324a;--c:#34d399;--cs:color-mix(in srgb,var(--c) 16%,var(--hoja));color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tinta);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 56px max(16px,env(safe-area-inset-left))}
+.hero{background:var(--c);color:#fff;padding:28px 0 26px;margin-bottom:24px}
+@media (prefers-color-scheme:dark){.hero{color:#0b1220}}
+.hero .wrap{padding-bottom:0}
+.hero h1{margin:0;font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.15}
+.hero p{margin:6px 0 0;opacity:.92}
+.back{display:inline-block;color:inherit;text-decoration:none;font-weight:600;font-size:.92rem;padding:8px 0;margin-bottom:6px;opacity:.95}
+.back:hover{text-decoration:underline}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+a.card,div.card{display:block;position:relative;background:var(--hoja);border:1px solid var(--linea);border-top:6px solid var(--c);border-radius:12px;padding:16px 18px;color:inherit;text-decoration:none;min-height:104px}
+a.card:hover,a.card:focus-visible{box-shadow:0 6px 20px rgb(0 0 0/.12);transform:translateY(-2px);outline:none}
+a.card{transition:transform .15s,box-shadow .15s}
+.card b{display:block;font-size:1.1rem;color:var(--c);margin-bottom:2px}
+.card span{color:var(--suave);font-size:.9rem}
+.card .ico{position:absolute;right:14px;top:12px;font:700 1.3rem ui-monospace,Consolas,monospace;color:var(--c);opacity:.35}
+.card.off{opacity:.5;border-top-style:dashed}
+details.fold{position:relative;margin:32px 0 18px;--f:color-mix(in srgb,var(--c) 20%,var(--hoja))}
+details.fold>summary{list-style:none;cursor:pointer;position:relative;display:flex;align-items:center;gap:12px;min-height:72px;padding:16px 18px;background:var(--f);border:2px solid var(--c);border-radius:0 12px 12px 12px}
+details.fold>summary::before{content:"";position:absolute;left:-2px;bottom:100%;width:min(46%,170px);height:17px;background:var(--c);border-radius:10px 0 0 0;clip-path:polygon(0 0,84% 0,100% 100%,0 100%)}
+details.fold>summary:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary>svg{display:none}
+details.fold>summary b{font-size:1.15rem}
+details.fold>summary small{display:block;color:var(--suave);font-size:.88rem}
+details.fold>summary::after{content:"▾";margin-left:auto;color:var(--tinta);transition:transform .2s}
+details.fold[open]>summary{border-radius:0 12px 0 0}
+details.fold[open]>summary::after{transform:rotate(180deg)}
+.in{padding:14px 16px 18px;background:var(--hoja);border:2px solid var(--c);border-top:0;border-radius:0 0 12px 12px}
+.in h3{margin:14px 0 8px;font-size:.95rem;color:var(--c);display:flex;align-items:center;gap:8px}
+.in h3 svg{width:20px;height:20px}
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))}
+a.t,div.t{display:block;background:var(--cs);border:1px solid var(--linea);border-radius:10px;padding:12px 14px;color:inherit;text-decoration:none;min-height:64px}
+a.t:hover,a.t:focus-visible{border-color:var(--c);outline:none}
+.t b{display:block;font-size:.98rem}
+.t span{color:var(--suave);font-size:.82rem}
+div.t{opacity:.5;border-style:dashed}
+.sub{position:relative;margin-top:26px;padding:6px 12px 14px;background:var(--cs);border:1.5px solid var(--c);border-radius:0 10px 10px 10px}
+.sub::before{content:"";position:absolute;left:-1.5px;bottom:100%;width:min(46%,130px);height:13px;background:var(--c);border-radius:8px 0 0 0;clip-path:polygon(0 0,84% 0,100% 100%,0 100%)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.fold .fold{margin:26px 0 12px}.in p{margin:0 0 12px}.in h3{font-size:1.05rem;color:var(--c);margin:20px 0 8px;display:block}.in ul,.in ol{margin:0 0 12px;padding-left:22px}.in li{margin-bottom:6px}.in li ul{margin-top:6px}
+.in code{font-family:ui-monospace,Consolas,monospace;background:var(--cs);border-radius:5px;padding:1px 5px}.in a{color:var(--c)}
+.nota{background:var(--cs);border-left:5px solid var(--c);border-radius:8px;padding:10px 12px}
+figure{margin:12px 0 16px}figure img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--linea);border-radius:8px}figcaption{color:var(--suave);font-size:.85rem;margin-top:5px}
+figure.one{max-width:560px}figure.small{max-width:280px}pre.code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:12px 14px;overflow-x:auto;font:.86rem/1.5 ui-monospace,Consolas,monospace;margin:0 0 14px}.no{color:#b91c1c}.si{color:#15803d}@media (prefers-color-scheme:dark){.no{color:#f87171}.si{color:#4ade80}}.sol{margin:8px 0}.sol summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--c)}li figure{margin-top:10px}.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:12px 0}.figs figure{margin:0}
+h3.ico{display:flex!important;align-items:center;gap:10px}h3.ico img{width:40px;height:auto}
+table.g{width:100%;border-collapse:collapse;margin:0 0 14px}@media (max-width:620px){table.g{display:block;overflow-x:auto}}table.g th,table.g td{border:1px solid var(--linea);padding:8px 10px;text-align:left;vertical-align:top;overflow-wrap:break-word}table.g th{background:var(--cs)}
+
+.fold .fold{margin:26px 0 12px}.in p{margin:0 0 12px}.in h3{font-size:1.05rem;color:var(--c);margin:20px 0 8px;display:block}.in ul,.in ol{margin:0 0 12px;padding-left:22px}.in li{margin-bottom:6px}.in li ul{margin-top:6px}
+.in code{font-family:ui-monospace,Consolas,monospace;background:var(--cs);border-radius:5px;padding:1px 5px}.in a{color:var(--c)}
+.nota{background:var(--cs);border-left:5px solid var(--c);border-radius:8px;padding:10px 12px}
+figure{margin:12px 0 16px}figure img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--linea);border-radius:8px}figcaption{color:var(--suave);font-size:.85rem;margin-top:5px}
+figure.one{max-width:560px}figure.small{max-width:280px}pre.code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:12px 14px;overflow-x:auto;font:.86rem/1.5 ui-monospace,Consolas,monospace;margin:0 0 14px}.no{color:#b91c1c}.si{color:#15803d}@media (prefers-color-scheme:dark){.no{color:#f87171}.si{color:#4ade80}}.sol{margin:8px 0}.sol summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--c)}li figure{margin-top:10px}.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:12px 0}.figs figure{margin:0}
+h3.ico{display:flex!important;align-items:center;gap:10px}h3.ico img{width:40px;height:auto}
+table.g{width:100%;border-collapse:collapse;margin:0 0 14px}@media (max-width:620px){table.g{display:block;overflow-x:auto}}table.g th,table.g td{border:1px solid var(--linea);padding:8px 10px;text-align:left;vertical-align:top;overflow-wrap:break-word}table.g th{background:var(--cs)}
+</style><link rel="stylesheet" href="../fondo.css"><script src="../tema.js"></script><script src="../acceso.js"></script></head><body><div class="hero"><div class="wrap"><a class="back" href="index.html">← Volver</a><h1>Tema 5: Definición de bases de datos</h1><p>Sentencias DDL, tipos de datos, restricciones, usuarios y scripts en MySQL</p></div></div><div class="wrap"><details class="fold" id="s51"><summary><span><b>5.1 DDL: CREATE, DROP y ALTER</b><small>Crear, borrar y modificar</small></span></summary><div class="in"><p>SQL tiene dos grandes grupos de sentencias. Las <b>DDL</b> (Data Definition Language) crean y cambian la estructura: bases de datos, tablas, usuarios… Las <b>DML</b> (Data Manipulation Language) trabajan con los datos que hay dentro. Este tema es sobre DDL.</p><h3>Crear: CREATE y USE</h3><p><code>IF NOT EXISTS</code> evita el error si el objeto ya existe. Antes de crear tablas hay que entrar en la base de datos con <code>USE</code>.</p><pre class="code">CREATE DATABASE IF NOT EXISTS colegio;
+USE colegio;
+
+CREATE TABLE cursos (
+  id INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
+  nombre VARCHAR(30) NOT NULL
+);
+
+CREATE TABLE asignaturas (
+  id INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
+  nombre VARCHAR(30) NOT NULL,
+  id_curso INT UNSIGNED,
+  FOREIGN KEY (id_curso) REFERENCES cursos (id)
+);</pre><h3>Borrar: DROP</h3><pre class="code">DROP TABLE IF EXISTS asignaturas;
+DROP DATABASE IF EXISTS colegio;</pre><h3>Modificar: ALTER TABLE</h3><table class="g"><tr><th>Cláusula</th><th>Para qué</th></tr><tr><td><code>ADD [COLUMN]</code></td><td>Añadir una columna</td></tr><tr><td><code>DROP COLUMN</code></td><td>Quitar una columna</td></tr><tr><td><code>MODIFY</code></td><td>Cambiar la definición de una columna</td></tr><tr><td><code>CHANGE</code></td><td>Cambiar el nombre y la definición</td></tr><tr><td><code>ADD CONSTRAINT</code></td><td>Añadir una restricción con nombre</td></tr><tr><td><code>DROP PRIMARY KEY / DROP FOREIGN KEY</code></td><td>Quitar claves</td></tr><tr><td><code>RENAME</code></td><td>Cambiar el nombre de la tabla</td></tr><tr><td><code>AUTO_INCREMENT = n</code></td><td>Cambiar el siguiente número</td></tr></table><pre class="code">ALTER TABLE alumnos ADD COLUMN edad INT DEFAULT 18;
+ALTER TABLE alumnos DROP COLUMN edad;
+ALTER TABLE alumnos MODIFY nombre VARCHAR(30) NOT NULL;
+ALTER TABLE alumnos CHANGE nombre nick VARCHAR(30) NOT NULL;
+ALTER TABLE alumnos ADD PRIMARY KEY (id);
+ALTER TABLE alumnos DROP PRIMARY KEY;
+ALTER TABLE alumnos ADD CONSTRAINT fk_alumnos_curso
+  FOREIGN KEY (id_curso) REFERENCES cursos (id);
+ALTER TABLE alumnos DROP FOREIGN KEY fk_alumnos_curso;
+ALTER TABLE alumnos RENAME estudiantes;</pre></div></details><details class="fold" id="s52"><summary><span><b>5.2 Tipos de datos</b><small>Texto, números, fechas y booleanos</small></span></summary><div class="in"><h3>Texto</h3><table class="g"><tr><th>Tipo</th><th>Cómo guarda</th><th>Úsalo para</th></tr><tr><td><code>CHAR(n)</code></td><td>Longitud fija, hasta 255</td><td>Datos que siempre miden igual (DNI, código postal)</td></tr><tr><td><code>VARCHAR(n)</code></td><td>Longitud variable, máximo n</td><td>Nombres, correos, direcciones</td></tr><tr><td><code>TEXT</code></td><td>Textos largos</td><td>Descripciones o artículos</td></tr></table><p class="nota"><b>Ojo:</b> en las diapositivas pone que TEXT admite varios GB y que solo puede haber uno por tabla. En MySQL <code>TEXT</code> llega a 64 KB (el de 4 GB es <code>LONGTEXT</code>) y una tabla puede tener varias columnas TEXT. Además, con la configuración normal un texto demasiado largo da error en vez de recortarse.</p><h3>Números</h3><ul><li>Enteros, de menor a mayor: <code>TINYINT</code>, <code>INT</code>, <code>BIGINT</code> (y <code>BIT</code>).</li><li>Decimales en coma flotante: <code>FLOAT</code> y <code>DOUBLE</code>. Tienen errores de precisión.</li><li>Decimal exacto: <code>DECIMAL(d,n)</code>, con d dígitos en total y n decimales. Es el de los precios.</li><li><code>UNSIGNED</code> solo admite positivos y duplica el máximo: un <code>INT</code> va de unos −2147 a 2147 millones y un <code>INT UNSIGNED</code> de 0 a unos 4294 millones.</li></ul><h3>Fechas</h3><table class="g"><tr><th>Tipo</th><th>Formato</th></tr><tr><td><code>DATE</code></td><td>AAAA-MM-DD</td></tr><tr><td><code>DATETIME</code></td><td>AAAA-MM-DD HH:MM:SS</td></tr><tr><td><code>TIMESTAMP</code></td><td>Igual que DATETIME; admite <code>DEFAULT CURRENT_TIMESTAMP</code></td></tr></table><p class="nota"><b>TIMESTAMP frente a DATETIME:</b> TIMESTAMP guarda el instante en UTC y lo muestra según la zona horaria de la sesión (no guarda la zona). DATETIME devuelve exactamente lo que escribiste.</p><h3>Booleano</h3><p><code>BOOLEAN</code> en MySQL es en realidad un <code>TINYINT</code>: 1 es TRUE y 0 es FALSE.</p></div></details><details class="fold" id="s53"><summary><span><b>5.3 Restricciones</b><small>Claves, NOT NULL, DEFAULT, ENUM, UNIQUE e índices</small></span></summary><div class="in"><p>Una restricción obliga a que los datos cumplan una condición. Se escribe junto a la columna o al final de la tabla.</p><h3>Clave primaria</h3><p>Identifica cada fila: única, no nula y como máximo una por tabla. Si es compuesta, tiene que ir al final.</p><pre class="code">CREATE TABLE personas (
+  dni VARCHAR(9),
+  nombre VARCHAR(20),
+  PRIMARY KEY (dni)
+);</pre><h3>AUTO_INCREMENT</h3><p>Solo en claves enteras: el SGBD pone el número. Una inserción que falla también puede gastar un número. Se reajusta con <code>ALTER TABLE t AUTO_INCREMENT = 100;</code> (mayor que el último usado).</p><h3>Clave ajena</h3><p>Sus valores tienen que existir en la tabla referenciada (integridad referencial).</p><pre class="code">CONSTRAINT fk_asignaturas_curso
+  FOREIGN KEY (id_curso) REFERENCES cursos (id)
+  ON DELETE SET NULL ON UPDATE CASCADE</pre><table class="g"><tr><th>Opción en ON DELETE / ON UPDATE</th><th>Qué pasa</th></tr><tr><td><code>RESTRICT</code></td><td>No deja borrar o cambiar</td></tr><tr><td><code>NO ACTION</code></td><td>Igual que RESTRICT (es la de por defecto)</td></tr><tr><td><code>CASCADE</code></td><td>Borra o cambia también las filas que la referencian</td></tr><tr><td><code>SET NULL</code></td><td>Pone NULL en las filas que la referencian</td></tr></table><ul><li>Nunca es <code>AUTO_INCREMENT</code>.</li><li>Mismo tipo de dato exacto que la columna referenciada (<code>INT UNSIGNED</code> con <code>INT UNSIGNED</code>).</li><li>MySQL le crea un índice automáticamente.</li><li>Si es <code>NOT NULL</code> no puede usar <code>SET NULL</code>.</li><li>Su nombre se consulta con <code>SHOW CREATE TABLE tabla;</code></li></ul><p class="nota"><b>Ojo:</b> el nombre de la restricción va sin comillas simples, y antes de <code>CONSTRAINT</code> hace falta la coma que lo separa de lo anterior.</p><h3>NOT NULL, DEFAULT y ENUM</h3><pre class="code">apellidos VARCHAR(250) NOT NULL,
+nombre    VARCHAR(250) DEFAULT &#x27;Sin nombre&#x27;,
+alta      TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+turno     ENUM(&#x27;mañana&#x27;, &#x27;tarde&#x27;, &#x27;noche&#x27;)</pre><h3>UNIQUE</h3><p>No deja repetir valores. Puede ser de una columna o de varias juntas.</p><pre class="code">email VARCHAR(100) UNIQUE,
+-- o la pareja
+UNIQUE (email, login)</pre><p class="nota"><b>Ojo, importante para el examen:</b> las diapositivas dicen que UNIQUE solo admite un NULL. En MySQL y MariaDB admite <b>varios NULL</b>, porque un NULL no se considera igual a otro. Puedes comprobarlo en el IDE y preguntárselo al profesor. El comentario <code>//</code> que sale en un ejemplo tampoco vale en MySQL: usa <code>--</code> o <code>/* */</code>.</p><h3>Índices</h3><p>Aceleran las búsquedas por una columna. A cambio ocupan espacio y hay que actualizarlos, así que convienen en columnas en las que se busca mucho y se escribe poco.</p><pre class="code">CREATE TABLE libro (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  autor VARCHAR(20),
+  INDEX autor_index (autor)
+);
+CREATE INDEX indice_autor ON libro (autor);</pre></div></details><details class="fold" id="s54"><summary><span><b>5.4 Usuarios y privilegios</b><small>CREATE USER, GRANT y REVOKE</small></span></summary><div class="in"><p>El administrador decide qué puede hacer cada usuario sobre cada objeto.</p><pre class="code">CREATE DATABASE biblioteca;
+CREATE USER &#x27;desarrollador&#x27;@&#x27;localhost&#x27; IDENTIFIED BY &#x27;mipassword&#x27;;
+-- todos los permisos sobre una base de datos
+GRANT ALL PRIVILEGES ON biblioteca.* TO &#x27;desarrollador&#x27;@&#x27;localhost&#x27;;
+-- sobre todo el servidor
+GRANT ALL PRIVILEGES ON *.* TO &#x27;desarrollador&#x27;@&#x27;localhost&#x27;;
+-- ver los usuarios
+SELECT * FROM mysql.user;</pre><h3>GRANT y REVOKE</h3><pre class="code">GRANT privilegio ON objeto TO usuario [WITH GRANT OPTION];
+REVOKE privilegio ON objeto FROM usuario;</pre><p class="nota"><b>Ojo:</b> es <code>WITH GRANT OPTION</code>, en singular (en las diapositivas aparece OPTIONS). Permite que ese usuario conceda a otros sus permisos.</p></div></details><details class="fold" id="s55"><summary><span><b>5.5 Scripts</b><small>Convenios y exportación desde Workbench</small></span></summary><div class="in"><p>Un <b>script</b> es un fichero con sentencias separadas por <code>;</code> que se ejecutan en orden. Sirve para crear una base de datos entera o para actualizarla. Comentarios: <code>-- así</code> o <code>/* así */</code>.</p><pre class="code">SET FOREIGN_KEY_CHECKS = 0;
+-- cambios que romperían las claves ajenas mientras se hacen
+SET FOREIGN_KEY_CHECKS = 1;</pre><h3>Revisa antes de entregar</h3><ul><li>Identificadores en <code>snake_case</code> y en minúsculas, sin acentos, ñ ni símbolos.</li><li>Palabras reservadas de SQL en MAYÚSCULAS.</li><li>Tablas en plural (<code>usuarios</code>, <code>pedidos</code>).</li><li>Clave primaria de todas las tablas: <code>id INT UNSIGNED PRIMARY KEY AUTO_INCREMENT</code>.</li><li>Claves ajenas con la tabla en singular: <code>id_usuario</code>. Si hay dos a la misma tabla, se distinguen: <code>id_usuario_emisor</code>, <code>id_usuario_receptor</code>.</li><li>Usa tipo numérico solo si vas a operar con el dato (un teléfono es texto).</li><li>Las contraseñas se guardan como <i>hash</i>, así que la columna tiene que ser larga.</li></ul><h3>Exportar un script desde MySQL Workbench</h3><ol><li>Panel Navigation → pestaña <b>Administration</b> → <b>Data Export</b>.</li><li>Elige el esquema.</li><li>Selecciona <b>Dump Structure and Data</b>.</li><li>Marca <b>Dump Stored Procedures</b>, <b>Triggers</b>… si los tienes.</li><li>Elige <b>Export to Self-Contained File</b> para sacarlo todo en un fichero.</li><li>Marca <b>Include Create Schema</b> (añade CREATE DATABASE y USE).</li></ol><p><a href="ide-sql.html">Prueba estas sentencias en el IDE →</a></p></div></details></div><script>(function(){function a(){var d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS"){for(var x=d;x;x=x.parentElement)if(x.tagName==="DETAILS")x.open=true;d.scrollIntoView()}}addEventListener("hashchange",a);a()})();</script><script src="visor.js"></script><script src="../plegar.js"></script></body></html>

@@ -22,6 +22,9 @@ Material de estudio de DAW 1. Una carpeta por asignatura y, dentro de cada una, 
 - [Tema 2: Diseño conceptual y lógico](https://amantxy.github.io/DAW1-ALBA/bases-de-datos/tema-2.html) · Teoría con sus imágenes
 - [Tema 3: Modelo Relacional](https://amantxy.github.io/DAW1-ALBA/bases-de-datos/tema-3.html) · Teoría con sus imágenes
 - [Tema 4: Formas Normales](https://amantxy.github.io/DAW1-ALBA/bases-de-datos/tema-4.html) · Dependencias funcionales, 1FN, 2FN y 3FN
+- [Tema 5: SQL DDL](https://amantxy.github.io/DAW1-ALBA/bases-de-datos/tema-5.html) · CREATE, ALTER, tipos, restricciones y usuarios
+- [Ejercicios de clase resueltos](https://amantxy.github.io/DAW1-ALBA/bases-de-datos/ejercicios-clase.html) · E-R, relacional, normalización y SQL
+- [IDE de MySQL](https://amantxy.github.io/DAW1-ALBA/bases-de-datos/ide-sql.html) · Bases de datos y tablas en el navegador
 - [Ponte a prueba](https://amantxy.github.io/DAW1-ALBA/bases-de-datos/ponte-a-prueba.html) · 100 preguntas tipo test por tema, por niveles, en tests de 40
 
 ### [Sistemas Informáticos](sistemas-informaticos/README.md)
