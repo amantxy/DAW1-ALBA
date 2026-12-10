@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entradas · Las Medusas Eléctricas</title>
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<form class="compra" action="#" method="post">
+  <h1>Entradas · Las Medusas Eléctricas</h1>
+  <p class="info">Sábado 14 de marzo · 21:30 · Sala Faro</p>
+  <div class="campo">
+    <label for="nombre">Nombre y apellidos</label>
+    <input type="text" id="nombre" name="nombre" required>
+  </div>
+  <div class="campo">
+    <label for="correo">Correo electrónico</label>
+    <input type="email" id="correo" name="correo" placeholder="tu@correo.com" required>
+  </div>
+  <div class="campo">
+    <label for="zona">Zona</label>
+    <select id="zona" name="zona">
+      <option value="pista">Pista · 32 €</option>
+      <option value="grada">Grada · 25 €</option>
+      <option value="palco">Palco · 45 €</option>
+    </select>
+  </div>
+  <div class="campo">
+    <label for="numero">Número de entradas</label>
+    <input type="number" id="numero" name="numero" min="1" max="6" value="1">
+  </div>
+  <button type="submit">Comprar entradas</button>
+</form>
+</body>
+</html>

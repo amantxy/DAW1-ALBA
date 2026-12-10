@@ -1,0 +1,247 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background-color: #141414;
+  color: #f5f0e6;
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.contenido { flex: 1; }
+h1, h2, h3 {
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-weight: normal;
+  letter-spacing: 1px;
+}
+.cabecera {
+  background: #3b2a1a url("../img/cabecera.svg") no-repeat center / cover;
+  padding: 90px 20px;
+  text-align: center;
+}
+.cabecera h1 {
+  font-size: 80px;
+  color: #ffe14d;
+  margin: 0;
+  text-shadow: 4px 4px 0 #ff3e7f;
+}
+.lema {
+  font-size: 20px;
+  font-style: italic;
+  margin: 10px 0 24px;
+}
+.boton-cabecera {
+  display: inline-block;
+  padding: 12px 26px;
+  background-color: #ff3e7f;
+  color: #141414;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 3px solid #141414;
+}
+.boton-cabecera:hover { background-color: #ffe14d; }
+
+.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.menu {
+  background-color: #ffe14d;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+nav li { display: inline-block; }
+nav a {
+  display: block;
+  padding: 16px 22px;
+  color: #141414;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+nav a:hover {
+  background-color: #141414;
+  color: #ffe14d;
+}
+nav li { position: relative; }
+.menu .submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 180px;
+  background-color: #141414;
+  text-align: left;
+  z-index: 20;
+}
+nav li:hover .submenu { display: block; }
+.submenu li { display: block; }
+.submenu a { color: #ffe14d; }
+.submenu a:hover {
+  background-color: #ff3e7f;
+  color: #141414;
+}
+nav a.actual {
+  background-color: #141414;
+  color: #ffe14d;
+}
+
+.pie {
+  background-color: #ffe14d;
+  color: #141414;
+  text-align: center;
+  padding: 30px 20px;
+}
+.pie p { margin: 0 0 8px; }
+.pie a {
+  color: #141414;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin: 0 10px;
+}
+.pie a:hover { color: #ff3e7f; }
+.copy {
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+.contenido {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+section { padding: 50px 0; }
+section h2 {
+  font-size: 48px;
+  color: #ffe14d;
+  margin: 0 0 16px;
+}
+p {
+  font-size: 18px;
+  line-height: 1.6;
+}
+.subrayado {
+  background-color: #ff3e7f;
+  color: #141414;
+  padding: 2px 6px;
+}
+.cifra {
+  display: inline-block;
+  width: 30%;
+  margin-right: 2%;
+  padding: 20px;
+  text-align: center;
+  border: 3px solid #ffe14d;
+}
+.numero {
+  display: block;
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-size: 56px;
+  color: #ff3e7f;
+}
+
+.burro {
+  width: 100%;
+  max-width: 600px;
+  margin-bottom: 40px;
+  padding: 20px;
+  background-color: #222222;
+  border: 3px solid #f5f0e6;
+  scroll-margin-top: 70px;
+  position: relative;
+}
+.burro img {
+  max-width: 100%;
+  height: auto;
+  border: 3px solid #ffe14d;
+}
+.mote {
+  position: absolute;
+  top: -14px;
+  right: -10px;
+  background-color: #ff3e7f;
+  color: #141414;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border: 2px solid #141414;
+}
+.burro h3 {
+  font-size: 32px;
+  color: #ffe14d;
+  margin: 10px 0 6px;
+}
+.cuota {
+  color: #ff3e7f;
+  font-weight: bold;
+}
+.burro:hover { border-color: #ff3e7f; }
+
+.formulario {
+  width: 100%;
+  max-width: 560px;
+  padding: 28px;
+  background-color: #222222;
+  border: 3px solid #ffe14d;
+}
+.formulario label {
+  display: block;
+  color: #ffe14d;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+.campo { margin-bottom: 18px; }
+input[type="text"], input[type="email"], input[type="number"], select {
+  width: 100%;
+  padding: 12px;
+  background-color: #141414;
+  color: #f5f0e6;
+  font-size: 16px;
+  border: 2px solid #f5f0e6;
+}
+input:focus, select:focus {
+  border-color: #ff3e7f;
+  outline: none;
+}
+button {
+  background-color: #ff3e7f;
+  color: #141414;
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-size: 26px;
+  letter-spacing: 2px;
+  padding: 12px 34px;
+  border: 3px solid #f5f0e6;
+}
+button:hover { background-color: #ffe14d; }
+
+.datos {
+  list-style: none;
+  padding: 0;
+}
+.datos li {
+  padding: 12px 0;
+  border-bottom: 1px dashed #555555;
+}
+.datos strong {
+  display: inline-block;
+  width: 140px;
+  color: #ffe14d;
+  text-transform: uppercase;
+}
+.aviso {
+  width: 100%;
+  max-width: 460px;
+  margin-top: 24px;
+  padding: 16px 20px;
+  border: 3px dashed #ff3e7f;
+  color: #ff3e7f;
+  font-weight: bold;
+  text-transform: uppercase;
+}

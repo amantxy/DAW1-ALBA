@@ -1,0 +1,52 @@
+body {
+  margin: 0;
+  background-color: #eef1f6;
+  color: #2b2d42;
+}
+.tarjeta {
+  background-color: #ffffff;
+  border: 3px solid #8d99ae;
+  border-radius: 16px;
+  width: 320px;
+  margin: 30px auto;
+}
+h1 {
+  width: 320px;
+  margin: 30px auto 0;
+}
+.foto img {
+  border: 4px solid #8d99ae;
+  border-radius: 50%;
+}
+.foto {
+  width: 108px;
+  margin: 20px auto 10px;
+}
+h2 {
+  margin: 0 20px;
+}
+.usuario {
+  margin: 4px 20px 0;
+  color: #6c757d;
+}
+.presentacion {
+  margin: 12px 20px;
+}
+.cifras {
+  width: 260px;
+  margin: 16px auto 20px;
+  background-color: #f4f6fa;
+  border: 2px dashed #8d99ae;
+  border-radius: 20px;
+}
+.cifras p {
+  margin: 6px 14px;
+}
+.azul { border-color: #3a86ff; }
+.verde { border-color: #2a9d8f; }
+.naranja { border-color: #fb8500; }
+.destacada {
+  border-style: double;
+  border-width: 6px;
+  margin: 50px auto;
+}

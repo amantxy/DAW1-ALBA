@@ -1,0 +1,181 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Práctica 16.1 · Invitación de boda</title><style>
+:root{--bg:#f6f3ef;--hoja:#fff;--tinta:#1d1812;--suave:#6a5d50;--linea:#e6dccf;--c:#c2410c;--cs:#fdeee3}
+@media (prefers-color-scheme:dark){:root{--bg:#15110d;--hoja:#1e1812;--tinta:#efe6db;--suave:#b3a493;--linea:#3a2e22;--c:#ff9a55;--cs:#3a2114;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tinta);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hero{background:var(--c);color:#fff;padding:22px 0 20px}@media (prefers-color-scheme:dark){.hero{color:#1f0e04}}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 60px max(16px,env(safe-area-inset-left))}
+.hero .wrap{padding-bottom:0}.hero h1{margin:4px 0 0;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.back{color:inherit;font-weight:600;text-decoration:none;font-size:.92rem;display:inline-block;padding:6px 0}
+nav.toc{background:var(--hoja);border:1px solid var(--linea);border-radius:12px;margin:18px 0;padding:6px 16px}
+nav.toc summary{cursor:pointer;font-weight:700;color:var(--c);padding:10px 0;min-height:44px}
+nav.toc a{display:block;padding:7px 0;color:inherit;text-decoration:none;border-top:1px solid var(--linea)}
+nav.toc a:hover{color:var(--c)}
+h2{color:var(--c);margin:2.2em 0 .4em;padding-top:.4em;border-top:2px solid var(--linea);font-size:1.4rem;scroll-margin-top:8px}
+h3{margin:1.5em 0 .3em;font-size:1.1rem}
+code{background:var(--cs);border-radius:5px;padding:1px 6px;font:.88em ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+pre{background:var(--cs);border:1px solid var(--linea);border-left:4px solid var(--c);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.5}
+pre code{background:none;padding:0;overflow-wrap:normal;white-space:pre}
+.call{background:var(--cs);border:1px dashed var(--c);border-radius:10px;padding:12px 16px;margin:14px 0}
+.tw{overflow-x:auto;margin:12px 0}table{border-collapse:collapse;width:100%;font-size:.95rem;background:var(--hoja)}
+th,td{border:1px solid var(--linea);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--cs)}
+ul{padding-left:1.3em}li{margin:.25em 0}
+a.next{display:inline-block;margin-top:30px;padding:12px 18px;border-radius:10px;background:var(--c);color:#fff;text-decoration:none;font-weight:600}
+@media (prefers-color-scheme:dark){a.next{color:#1f0e04}}
+
+details.paso{background:var(--hoja);border:1px solid var(--linea);border-radius:12px;margin:12px 0;padding:4px 16px}
+details.paso summary{cursor:pointer;font-weight:700;color:var(--c);padding:12px 0;min-height:44px}
+details.paso[open] summary{border-bottom:1px solid var(--linea);margin-bottom:10px}
+details.paso p{margin:.5em 0}
+iframe.demo{width:100%;height:520px;border:1px solid var(--linea);border-radius:12px;background:#fff}
+</style><body><div class="hero"><div class="wrap"><a class="back" href="index.html">← Volver</a><h1>Práctica 16.1 · Invitación de boda</h1></div></div>
+<div class="wrap">
+<p>Texto y fuentes: Google Fonts, alineación, mayúsculas, espaciado, sombra y outline.</p>
+<h2>Así queda</h2>
+<iframe class="demo" src="practicas/invitacion/index.html" title="Resultado: Invitación de boda" loading="lazy"></iframe>
+<p><a href="practicas/invitacion/index.html">Abrir en otra pestaña</a></p>
+<h2>Cómo se hace, paso a paso</h2>
+<details class="paso"><summary>Antes de empezar: carpetas y archivos</summary><p>La práctica queda con estos archivos. En el HTML la ruta se escribe desde el HTML (<code>img/foto.svg</code>); en el CSS, desde la carpeta <code>css/</code>, hay que subir un nivel (<code>../img/foto.svg</code>).</p><pre><code>css/estilos.css
+index.html</code></pre></details><details class="paso"><summary>Paso 1 · Escribe el HTML de la invitación</summary><p>El <code>&amp;</code> se escribe <code>&amp;amp;</code> y va en un <code>span</code> para darle otro color.</p><p><small>index.html</small></p><pre><code>&lt;div class="invitacion"&gt;
+  &lt;p class="frase"&gt;Tenemos el placer de invitarte a nuestra boda&lt;/p&gt;
+  &lt;h1&gt;Lucía &lt;span&gt;&amp;amp;&lt;/span&gt; Martín&lt;/h1&gt;
+  &lt;p class="fecha"&gt;Sábado 12 de septiembre de 2026 · 18:00&lt;/p&gt;
+  &lt;p class="lugar"&gt;Finca Los Olivos · Camino del Molino, 4&lt;/p&gt;
+  &lt;p class="texto"&gt;Después de la ceremonia celebraremos una cena con baile. Nos encantaría compartir este día contigo.&lt;/p&gt;
+  &lt;div class="confirmar"&gt;&lt;a href="#"&gt;Confirmar asistencia&lt;/a&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details><details class="paso"><summary>Paso 2 · Enlaza las fuentes de Google Fonts</summary><p>Cada fuente de Google Fonts se enlaza en el <code>head</code> con su <code>link</code>.</p><p><small>index.html</small></p><pre><code>&lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;display=swap"&gt;
+&lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&amp;display=swap"&gt;</code></pre></details><details class="paso"><summary>Paso 3 · Prepara la página y la fuente general</summary><p><code>font-family</code> es una lista de preferencias: usa la primera que encuentre y termina en una genérica (<code>serif</code>).</p><p><small>css/estilos.css</small></p><pre><code>* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background-color: #f3eee8;
+  color: #4a3f35;
+  font-family: "Cormorant Garamond", Georgia, serif;
+}</code></pre></details><details class="paso"><summary>Paso 4 · Da forma a la tarjeta</summary><p>90 % de ancho con un tope de 480px, centrada.</p><p><small>css/estilos.css</small></p><pre><code>.invitacion {
+  width: 90%;
+  max-width: 480px;
+  margin: 40px auto;
+  padding: 50px 40px;
+  background-color: #fffdf8;
+  border: 2px solid #c9a96e;
+}</code></pre></details><details class="paso"><summary>Paso 5 · Centra el texto</summary><p><code>text-align</code> centra el texto; <code>margin: auto</code> centra cajas.</p><p><small>css/estilos.css</small></p><pre><code>.invitacion {
+  /* … */
+  text-align: center;
+}</code></pre></details><details class="paso"><summary>Paso 6 · Añade un filete interior con outline</summary><p>El outline no ocupa espacio; con offset negativo se dibuja hacia dentro.</p><p><small>css/estilos.css</small></p><pre><code>.invitacion {
+  /* … */
+  outline: 1px solid #c9a96e;
+  outline-offset: -12px;
+}</code></pre></details><details class="paso"><summary>Paso 7 · Da estilo a la frase de invitación</summary><p><code>text-transform</code> pone mayúsculas sin tocar el HTML.</p><p><small>css/estilos.css</small></p><pre><code>.frase {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 14px;
+  color: #8a7a68;
+}</code></pre></details><details class="paso"><summary>Paso 8 · Escribe los nombres con letra caligráfica</summary><p><code>font-weight: normal</code> quita la negrita del título.</p><p><small>css/estilos.css</small></p><pre><code>h1 {
+  font-family: "Great Vibes", cursive;
+  font-size: 64px;
+  font-weight: normal;
+  color: #9c7a3c;
+  margin: 10px 0;
+}</code></pre></details><details class="paso"><summary>Paso 9 · Dale sombra a los nombres y color al &amp;</summary><p><code>text-shadow</code>: horizontal, vertical, difuminado y color.</p><p><small>css/estilos.css</small></p><pre><code>h1 {
+  /* … */
+  text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.15);
+}
+h1 span { color: #c9a96e; }</code></pre></details><details class="paso"><summary>Paso 10 · Da estilo a la fecha con la propiedad font</summary><p><code>font</code> resume: grosor, tamaño/altura de línea y familia, en una línea.</p><p><small>css/estilos.css</small></p><pre><code>.fecha {
+  font: 600 20px/1.4 "Cormorant Garamond", Georgia, serif;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}</code></pre></details><details class="paso"><summary>Paso 11 · Ajusta el lugar y el texto</summary><p>Cursiva para el lugar; más altura de línea y espacio entre palabras para leer con calma.</p><p><small>css/estilos.css</small></p><pre><code>.lugar {
+  font-style: italic;
+  font-size: 18px;
+}
+.texto {
+  font-size: 18px;
+  line-height: 1.7;
+  word-spacing: 2px;
+}</code></pre></details><details class="paso"><summary>Paso 12 · Convierte el enlace en una línea elegante</summary><p>Se quita el subrayado y se hace una línea nueva con el borde inferior, separada con padding.</p><p><small>css/estilos.css</small></p><pre><code>.confirmar a {
+  text-decoration: none;
+  color: #9c7a3c;
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 2px;
+  border-bottom: 1px solid #c9a96e;
+  padding-bottom: 4px;
+}</code></pre></details>
+<h2>Código completo</h2>
+<details class="paso"><summary>Ver todos los archivos</summary><p><strong>index.html</strong></p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+&lt;title&gt;Invitación de boda&lt;/title&gt;
+&lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;display=swap"&gt;
+&lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&amp;display=swap"&gt;
+&lt;link rel="stylesheet" href="css/estilos.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class="invitacion"&gt;
+  &lt;p class="frase"&gt;Tenemos el placer de invitarte a nuestra boda&lt;/p&gt;
+  &lt;h1&gt;Lucía &lt;span&gt;&amp;amp;&lt;/span&gt; Martín&lt;/h1&gt;
+  &lt;p class="fecha"&gt;Sábado 12 de septiembre de 2026 · 18:00&lt;/p&gt;
+  &lt;p class="lugar"&gt;Finca Los Olivos · Camino del Molino, 4&lt;/p&gt;
+  &lt;p class="texto"&gt;Después de la ceremonia celebraremos una cena con baile. Nos encantaría compartir este día contigo.&lt;/p&gt;
+  &lt;div class="confirmar"&gt;&lt;a href="#"&gt;Confirmar asistencia&lt;/a&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><p><strong>css/estilos.css</strong></p><pre><code>* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background-color: #f3eee8;
+  color: #4a3f35;
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+.invitacion {
+  width: 90%;
+  max-width: 480px;
+  margin: 40px auto;
+  padding: 50px 40px;
+  background-color: #fffdf8;
+  border: 2px solid #c9a96e;
+  text-align: center;
+  outline: 1px solid #c9a96e;
+  outline-offset: -12px;
+}
+.frase {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 14px;
+  color: #8a7a68;
+}
+h1 {
+  font-family: "Great Vibes", cursive;
+  font-size: 64px;
+  font-weight: normal;
+  color: #9c7a3c;
+  margin: 10px 0;
+  text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.15);
+}
+h1 span { color: #c9a96e; }
+.fecha {
+  font: 600 20px/1.4 "Cormorant Garamond", Georgia, serif;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+.lugar {
+  font-style: italic;
+  font-size: 18px;
+}
+.texto {
+  font-size: 18px;
+  line-height: 1.7;
+  word-spacing: 2px;
+}
+.confirmar a {
+  text-decoration: none;
+  color: #9c7a3c;
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 2px;
+  border-bottom: 1px solid #c9a96e;
+  padding-bottom: 4px;
+}</code></pre></details>
+<a class="next" href="index.html">Volver a Lenguaje de Marcas</a></div><script src="../tema.js"></script><script src="../acceso.js"></script><script src="../plegar.js"></script></body></html>

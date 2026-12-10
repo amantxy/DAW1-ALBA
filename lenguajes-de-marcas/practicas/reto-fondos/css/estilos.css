@@ -1,0 +1,22 @@
+body {
+  background-color: #4fb3c9;
+  background-image: url("../img/olas.svg");
+  background-attachment: fixed;
+}
+h1 {
+  color: #ffffff;
+  background-color: rgba(0, 60, 80, 0.35);
+}
+.postal {
+  background: rgba(255, 250, 240, 0.9) url("../img/sol.svg") no-repeat right top;
+  color: #5a3e1b;
+}
+.firma { color: #e8590c; }
+.posdata { opacity: 0.6; }
+.playa {
+  background-color: #f2d49b;
+  background-image: url("../img/conchas.svg");
+  background-repeat: repeat-x;
+  background-position: bottom;
+  color: #7a5a2b;
+}

@@ -1,0 +1,56 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background-color: #f3eee8;
+  color: #4a3f35;
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+.invitacion {
+  width: 90%;
+  max-width: 480px;
+  margin: 40px auto;
+  padding: 50px 40px;
+  background-color: #fffdf8;
+  border: 2px solid #c9a96e;
+  text-align: center;
+  outline: 1px solid #c9a96e;
+  outline-offset: -12px;
+}
+.frase {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 14px;
+  color: #8a7a68;
+}
+h1 {
+  font-family: "Great Vibes", cursive;
+  font-size: 64px;
+  font-weight: normal;
+  color: #9c7a3c;
+  margin: 10px 0;
+  text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.15);
+}
+h1 span { color: #c9a96e; }
+.fecha {
+  font: 600 20px/1.4 "Cormorant Garamond", Georgia, serif;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+.lugar {
+  font-style: italic;
+  font-size: 18px;
+}
+.texto {
+  font-size: 18px;
+  line-height: 1.7;
+  word-spacing: 2px;
+}
+.confirmar a {
+  text-decoration: none;
+  color: #9c7a3c;
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 2px;
+  border-bottom: 1px solid #c9a96e;
+  padding-bottom: 4px;
+}

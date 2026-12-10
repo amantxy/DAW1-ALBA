@@ -1,0 +1,32 @@
+body {
+  margin: 0;
+  padding: 30px;
+  background-color: #f1f1f1;
+}
+.capa1 {
+  width: 400px;
+  margin: 0 auto;
+  padding: 30px;
+  background-color: #264653;
+  border-radius: 20px;
+}
+.capa2 { padding: 20px 40px; background-color: #2a9d8f; border-radius: 16px; }
+.capa3 { padding: 10px 20px 30px; background-color: #e9c46a; border-radius: 12px; }
+.capa4 { padding: 5px 15px 25px 35px; background-color: #f4a261; border-radius: 8px; }
+.centro { padding: 12px; background-color: #e76f51; color: #ffffff; border-radius: 4px; }
+.fichas {
+  width: 436px;
+  margin: 30px auto 0;
+  padding: 20px 0 20px 20px;
+  background-color: #ffffff;
+  border: 2px dashed #264653;
+}
+.ficha {
+  background-color: #2a9d8f;
+  color: #ffffff;
+  border-radius: 6px;
+  margin-right: 10px;
+}
+.pequena { padding: 4px 8px; }
+.mediana { padding: 6px 16px; }
+.grande { padding: 8px 28px; }

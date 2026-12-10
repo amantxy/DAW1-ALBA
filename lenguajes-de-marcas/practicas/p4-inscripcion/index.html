@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inscripción a un curso</title>
+</head>
+<body>
+<h1>Inscripción a un curso</h1>
+<form action="https://httpbingo.org/post" method="post">
+  <p><label for="nombre">Nombre completo</label><br>
+    <input type="text" id="nombre" name="nombre" required minlength="3"></p>
+  <p><label for="email">Correo electrónico</label><br>
+    <input type="email" id="email" name="email" required></p>
+  <p><label for="password">Crea una contraseña</label><br>
+    <input type="password" id="password" name="password" required minlength="8"></p>
+  <p><label for="telefono">Teléfono</label><br>
+    <input type="tel" id="telefono" name="telefono" pattern="[0-9]{9}"></p>
+  <p><label for="nacimiento">Fecha de nacimiento</label><br>
+    <input type="date" id="nacimiento" name="nacimiento" required></p>
+
+  <p><label for="curso">Curso que deseas realizar</label><br>
+    <select id="curso" name="curso" required>
+      <option value="">-- Elige un curso --</option>
+      <optgroup label="Programación">
+        <option>Java</option>
+        <option>JavaScript</option>
+      </optgroup>
+      <optgroup label="Diseño">
+        <option>HTML y CSS</option>
+        <option>Fotografía</option>
+      </optgroup>
+    </select></p>
+
+  <p>Modalidad:<br>
+    <input type="radio" id="presencial" name="modalidad" value="presencial" required>
+    <label for="presencial">Presencial</label>
+    <input type="radio" id="online" name="modalidad" value="online">
+    <label for="online">Online</label>
+    <input type="radio" id="hibrida" name="modalidad" value="hibrida">
+    <label for="hibrida">Híbrida</label></p>
+
+  <p><label for="experiencia">Nivel de experiencia previa</label><br>
+    <input type="range" id="experiencia" name="experiencia" min="0" max="10" list="marcas">
+    <datalist id="marcas">
+      <option value="0"></option><option value="5"></option><option value="10"></option>
+    </datalist></p>
+
+  <p><input type="checkbox" id="publicidad" name="publicidad">
+    <label for="publicidad">Quiero recibir ofertas</label></p>
+  <p><input type="checkbox" id="terminos" name="terminos" required>
+    <label for="terminos">Acepto los términos</label></p>
+
+  <p><label for="comentarios">Comentarios adicionales</label><br>
+    <textarea id="comentarios" name="comentarios" rows="4" cols="40"></textarea></p>
+
+  <input type="hidden" name="origen" value="formulario-web">
+  <button type="submit">Enviar inscripción</button>
+  <button type="reset">Borrar</button>
+</form>
+</body>
+</html>

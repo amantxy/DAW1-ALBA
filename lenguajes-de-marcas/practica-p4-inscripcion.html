@@ -1,0 +1,146 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Práctica HTML 4 · Formulario de inscripción</title><style>
+:root{--bg:#f6f3ef;--hoja:#fff;--tinta:#1d1812;--suave:#6a5d50;--linea:#e6dccf;--c:#c2410c;--cs:#fdeee3}
+@media (prefers-color-scheme:dark){:root{--bg:#15110d;--hoja:#1e1812;--tinta:#efe6db;--suave:#b3a493;--linea:#3a2e22;--c:#ff9a55;--cs:#3a2114;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tinta);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hero{background:var(--c);color:#fff;padding:22px 0 20px}@media (prefers-color-scheme:dark){.hero{color:#1f0e04}}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 60px max(16px,env(safe-area-inset-left))}
+.hero .wrap{padding-bottom:0}.hero h1{margin:4px 0 0;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.back{color:inherit;font-weight:600;text-decoration:none;font-size:.92rem;display:inline-block;padding:6px 0}
+nav.toc{background:var(--hoja);border:1px solid var(--linea);border-radius:12px;margin:18px 0;padding:6px 16px}
+nav.toc summary{cursor:pointer;font-weight:700;color:var(--c);padding:10px 0;min-height:44px}
+nav.toc a{display:block;padding:7px 0;color:inherit;text-decoration:none;border-top:1px solid var(--linea)}
+nav.toc a:hover{color:var(--c)}
+h2{color:var(--c);margin:2.2em 0 .4em;padding-top:.4em;border-top:2px solid var(--linea);font-size:1.4rem;scroll-margin-top:8px}
+h3{margin:1.5em 0 .3em;font-size:1.1rem}
+code{background:var(--cs);border-radius:5px;padding:1px 6px;font:.88em ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+pre{background:var(--cs);border:1px solid var(--linea);border-left:4px solid var(--c);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.5}
+pre code{background:none;padding:0;overflow-wrap:normal;white-space:pre}
+.call{background:var(--cs);border:1px dashed var(--c);border-radius:10px;padding:12px 16px;margin:14px 0}
+.tw{overflow-x:auto;margin:12px 0}table{border-collapse:collapse;width:100%;font-size:.95rem;background:var(--hoja)}
+th,td{border:1px solid var(--linea);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--cs)}
+ul{padding-left:1.3em}li{margin:.25em 0}
+a.next{display:inline-block;margin-top:30px;padding:12px 18px;border-radius:10px;background:var(--c);color:#fff;text-decoration:none;font-weight:600}
+@media (prefers-color-scheme:dark){a.next{color:#1f0e04}}
+
+details.paso{background:var(--hoja);border:1px solid var(--linea);border-radius:12px;margin:12px 0;padding:4px 16px}
+details.paso summary{cursor:pointer;font-weight:700;color:var(--c);padding:12px 0;min-height:44px}
+details.paso[open] summary{border-bottom:1px solid var(--linea);margin-bottom:10px}
+details.paso p{margin:.5em 0}
+iframe.demo{width:100%;height:520px;border:1px solid var(--linea);border-radius:12px;background:#fff}
+</style><body><div class="hero"><div class="wrap"><a class="back" href="index.html">← Volver</a><h1>Práctica HTML 4 · Formulario de inscripción</h1></div></div>
+<div class="wrap">
+<p>Un formulario con todos los tipos de campo de la tabla del profesor. Cada <code>label for</code> apunta al <code>id</code> del campo.</p>
+<h2>Así queda</h2>
+<iframe class="demo" src="practicas/p4-inscripcion/index.html" title="Resultado: Formulario de inscripción" loading="lazy"></iframe>
+<p><a href="practicas/p4-inscripcion/index.html">Abrir en otra pestaña</a></p>
+<h2>Cómo se hace, paso a paso</h2>
+<details class="paso"><summary>Antes de empezar: carpetas y archivos</summary><p>La práctica queda con estos archivos. En el HTML la ruta se escribe desde el HTML (<code>img/foto.svg</code>); en el CSS, desde la carpeta <code>css/</code>, hay que subir un nivel (<code>../img/foto.svg</code>).</p><pre><code>index.html</code></pre></details><details class="paso"><summary>Paso 1 · El formulario</summary><p>Un único <code>form</code> con <code>action</code> y <code>method="post"</code>.</p><p><small>index.html</small></p><pre><code>&lt;form action="https://httpbingo.org/post" method="post"&gt;</code></pre></details><details class="paso"><summary>Paso 2 · Datos personales</summary><p><code>required</code>, <code>minlength</code> y <code>pattern</code> validan sin JavaScript.</p><p><small>index.html</small></p><pre><code>&lt;p&gt;&lt;label for="nombre"&gt;Nombre completo&lt;/label&gt;&lt;br&gt;
+    &lt;input type="text" id="nombre" name="nombre" required minlength="3"&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label for="email"&gt;Correo electrónico&lt;/label&gt;&lt;br&gt;
+    &lt;input type="email" id="email" name="email" required&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label for="password"&gt;Crea una contraseña&lt;/label&gt;&lt;br&gt;
+    &lt;input type="password" id="password" name="password" required minlength="8"&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label for="telefono"&gt;Teléfono&lt;/label&gt;&lt;br&gt;
+    &lt;input type="tel" id="telefono" name="telefono" pattern="[0-9]{9}"&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label for="nacimiento"&gt;Fecha de nacimiento&lt;/label&gt;&lt;br&gt;
+    &lt;input type="date" id="nacimiento" name="nacimiento" required&gt;&lt;/p&gt;</code></pre></details><details class="paso"><summary>Paso 3 · Datos del curso</summary><p><code>optgroup</code> agrupa opciones. Los tres <code>radio</code> comparten <code>name</code> y así solo se marca uno.</p><p><small>index.html</small></p><pre><code>&lt;p&gt;&lt;label for="curso"&gt;Curso que deseas realizar&lt;/label&gt;&lt;br&gt;
+    &lt;select id="curso" name="curso" required&gt;
+      &lt;option value=""&gt;-- Elige un curso --&lt;/option&gt;
+      &lt;optgroup label="Programación"&gt;
+        &lt;option&gt;Java&lt;/option&gt;
+        &lt;option&gt;JavaScript&lt;/option&gt;
+      &lt;/optgroup&gt;
+      &lt;optgroup label="Diseño"&gt;
+        &lt;option&gt;HTML y CSS&lt;/option&gt;
+        &lt;option&gt;Fotografía&lt;/option&gt;
+      &lt;/optgroup&gt;
+    &lt;/select&gt;&lt;/p&gt;
+
+  &lt;p&gt;Modalidad:&lt;br&gt;
+    &lt;input type="radio" id="presencial" name="modalidad" value="presencial" required&gt;
+    &lt;label for="presencial"&gt;Presencial&lt;/label&gt;
+    &lt;input type="radio" id="online" name="modalidad" value="online"&gt;
+    &lt;label for="online"&gt;Online&lt;/label&gt;
+    &lt;input type="radio" id="hibrida" name="modalidad" value="hibrida"&gt;
+    &lt;label for="hibrida"&gt;Híbrida&lt;/label&gt;&lt;/p&gt;</code></pre></details><details class="paso"><summary>Paso 4 · Preferencias y envío</summary><p><code>range</code> con <code>datalist</code>, dos casillas, <code>textarea</code>, campo <code>hidden</code> y botones <code>submit</code> y <code>reset</code>.</p><p><small>index.html</small></p><pre><code>&lt;p&gt;&lt;label for="experiencia"&gt;Nivel de experiencia previa&lt;/label&gt;&lt;br&gt;
+    &lt;input type="range" id="experiencia" name="experiencia" min="0" max="10" list="marcas"&gt;
+    &lt;datalist id="marcas"&gt;
+      &lt;option value="0"&gt;&lt;/option&gt;&lt;option value="5"&gt;&lt;/option&gt;&lt;option value="10"&gt;&lt;/option&gt;
+    &lt;/datalist&gt;&lt;/p&gt;
+
+  &lt;p&gt;&lt;input type="checkbox" id="publicidad" name="publicidad"&gt;
+    &lt;label for="publicidad"&gt;Quiero recibir ofertas&lt;/label&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;input type="checkbox" id="terminos" name="terminos" required&gt;
+    &lt;label for="terminos"&gt;Acepto los términos&lt;/label&gt;&lt;/p&gt;
+
+  &lt;p&gt;&lt;label for="comentarios"&gt;Comentarios adicionales&lt;/label&gt;&lt;br&gt;
+    &lt;textarea id="comentarios" name="comentarios" rows="4" cols="40"&gt;&lt;/textarea&gt;&lt;/p&gt;
+
+  &lt;input type="hidden" name="origen" value="formulario-web"&gt;
+  &lt;button type="submit"&gt;Enviar inscripción&lt;/button&gt;
+  &lt;button type="reset"&gt;Borrar&lt;/button&gt;
+&lt;/form&gt;</code></pre></details>
+<h2>Código completo</h2>
+<details class="paso"><summary>Ver todos los archivos</summary><p><strong>index.html</strong></p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+&lt;title&gt;Inscripción a un curso&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Inscripción a un curso&lt;/h1&gt;
+&lt;form action="https://httpbingo.org/post" method="post"&gt;
+  &lt;p&gt;&lt;label for="nombre"&gt;Nombre completo&lt;/label&gt;&lt;br&gt;
+    &lt;input type="text" id="nombre" name="nombre" required minlength="3"&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label for="email"&gt;Correo electrónico&lt;/label&gt;&lt;br&gt;
+    &lt;input type="email" id="email" name="email" required&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label for="password"&gt;Crea una contraseña&lt;/label&gt;&lt;br&gt;
+    &lt;input type="password" id="password" name="password" required minlength="8"&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label for="telefono"&gt;Teléfono&lt;/label&gt;&lt;br&gt;
+    &lt;input type="tel" id="telefono" name="telefono" pattern="[0-9]{9}"&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label for="nacimiento"&gt;Fecha de nacimiento&lt;/label&gt;&lt;br&gt;
+    &lt;input type="date" id="nacimiento" name="nacimiento" required&gt;&lt;/p&gt;
+
+  &lt;p&gt;&lt;label for="curso"&gt;Curso que deseas realizar&lt;/label&gt;&lt;br&gt;
+    &lt;select id="curso" name="curso" required&gt;
+      &lt;option value=""&gt;-- Elige un curso --&lt;/option&gt;
+      &lt;optgroup label="Programación"&gt;
+        &lt;option&gt;Java&lt;/option&gt;
+        &lt;option&gt;JavaScript&lt;/option&gt;
+      &lt;/optgroup&gt;
+      &lt;optgroup label="Diseño"&gt;
+        &lt;option&gt;HTML y CSS&lt;/option&gt;
+        &lt;option&gt;Fotografía&lt;/option&gt;
+      &lt;/optgroup&gt;
+    &lt;/select&gt;&lt;/p&gt;
+
+  &lt;p&gt;Modalidad:&lt;br&gt;
+    &lt;input type="radio" id="presencial" name="modalidad" value="presencial" required&gt;
+    &lt;label for="presencial"&gt;Presencial&lt;/label&gt;
+    &lt;input type="radio" id="online" name="modalidad" value="online"&gt;
+    &lt;label for="online"&gt;Online&lt;/label&gt;
+    &lt;input type="radio" id="hibrida" name="modalidad" value="hibrida"&gt;
+    &lt;label for="hibrida"&gt;Híbrida&lt;/label&gt;&lt;/p&gt;
+
+  &lt;p&gt;&lt;label for="experiencia"&gt;Nivel de experiencia previa&lt;/label&gt;&lt;br&gt;
+    &lt;input type="range" id="experiencia" name="experiencia" min="0" max="10" list="marcas"&gt;
+    &lt;datalist id="marcas"&gt;
+      &lt;option value="0"&gt;&lt;/option&gt;&lt;option value="5"&gt;&lt;/option&gt;&lt;option value="10"&gt;&lt;/option&gt;
+    &lt;/datalist&gt;&lt;/p&gt;
+
+  &lt;p&gt;&lt;input type="checkbox" id="publicidad" name="publicidad"&gt;
+    &lt;label for="publicidad"&gt;Quiero recibir ofertas&lt;/label&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;input type="checkbox" id="terminos" name="terminos" required&gt;
+    &lt;label for="terminos"&gt;Acepto los términos&lt;/label&gt;&lt;/p&gt;
+
+  &lt;p&gt;&lt;label for="comentarios"&gt;Comentarios adicionales&lt;/label&gt;&lt;br&gt;
+    &lt;textarea id="comentarios" name="comentarios" rows="4" cols="40"&gt;&lt;/textarea&gt;&lt;/p&gt;
+
+  &lt;input type="hidden" name="origen" value="formulario-web"&gt;
+  &lt;button type="submit"&gt;Enviar inscripción&lt;/button&gt;
+  &lt;button type="reset"&gt;Borrar&lt;/button&gt;
+&lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details>
+<a class="next" href="index.html">Volver a Lenguaje de Marcas</a></div><script src="../tema.js"></script><script src="../acceso.js"></script><script src="../plegar.js"></script></body></html>
