@@ -1,0 +1,39 @@
+body {
+  margin: 0;
+  background-color: #e9e2d4;
+  color: #3a2f25;
+}
+.obra {
+  width: 300px;
+  height: 200px;
+}
+.obra1 { background-image: url("../img/cuadro1.svg"); }
+.marco {
+  border: 16px ridge #b07a3f;
+  padding: 30px;
+  background-color: #fdfbf5;
+  width: 300px;
+  margin: 40px auto 0;
+}
+h1 {
+  width: 392px;
+  margin: 40px auto 0;
+}
+.cartela {
+  width: 220px;
+  margin: 16px auto 0;
+  padding: 8px 14px;
+  background-color: #ffffff;
+  border: 1px solid #b5a891;
+  border-radius: 4px;
+}
+.titulo { margin: 0; }
+.autor {
+  margin: 4px 0 0;
+  color: #7a6a55;
+}
+.obra2 { background-image: url("../img/cuadro2.svg"); }
+.ajustado {
+  box-sizing: border-box;
+  width: 392px;
+}

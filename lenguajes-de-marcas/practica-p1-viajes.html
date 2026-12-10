@@ -1,0 +1,179 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Práctica HTML 1 · Web de viajes</title><style>
+:root{--bg:#f6f3ef;--hoja:#fff;--tinta:#1d1812;--suave:#6a5d50;--linea:#e6dccf;--c:#c2410c;--cs:#fdeee3}
+@media (prefers-color-scheme:dark){:root{--bg:#15110d;--hoja:#1e1812;--tinta:#efe6db;--suave:#b3a493;--linea:#3a2e22;--c:#ff9a55;--cs:#3a2114;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tinta);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hero{background:var(--c);color:#fff;padding:22px 0 20px}@media (prefers-color-scheme:dark){.hero{color:#1f0e04}}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 60px max(16px,env(safe-area-inset-left))}
+.hero .wrap{padding-bottom:0}.hero h1{margin:4px 0 0;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.back{color:inherit;font-weight:600;text-decoration:none;font-size:.92rem;display:inline-block;padding:6px 0}
+nav.toc{background:var(--hoja);border:1px solid var(--linea);border-radius:12px;margin:18px 0;padding:6px 16px}
+nav.toc summary{cursor:pointer;font-weight:700;color:var(--c);padding:10px 0;min-height:44px}
+nav.toc a{display:block;padding:7px 0;color:inherit;text-decoration:none;border-top:1px solid var(--linea)}
+nav.toc a:hover{color:var(--c)}
+h2{color:var(--c);margin:2.2em 0 .4em;padding-top:.4em;border-top:2px solid var(--linea);font-size:1.4rem;scroll-margin-top:8px}
+h3{margin:1.5em 0 .3em;font-size:1.1rem}
+code{background:var(--cs);border-radius:5px;padding:1px 6px;font:.88em ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+pre{background:var(--cs);border:1px solid var(--linea);border-left:4px solid var(--c);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.5}
+pre code{background:none;padding:0;overflow-wrap:normal;white-space:pre}
+.call{background:var(--cs);border:1px dashed var(--c);border-radius:10px;padding:12px 16px;margin:14px 0}
+.tw{overflow-x:auto;margin:12px 0}table{border-collapse:collapse;width:100%;font-size:.95rem;background:var(--hoja)}
+th,td{border:1px solid var(--linea);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--cs)}
+ul{padding-left:1.3em}li{margin:.25em 0}
+a.next{display:inline-block;margin-top:30px;padding:12px 18px;border-radius:10px;background:var(--c);color:#fff;text-decoration:none;font-weight:600}
+@media (prefers-color-scheme:dark){a.next{color:#1f0e04}}
+
+details.paso{background:var(--hoja);border:1px solid var(--linea);border-radius:12px;margin:12px 0;padding:4px 16px}
+details.paso summary{cursor:pointer;font-weight:700;color:var(--c);padding:12px 0;min-height:44px}
+details.paso[open] summary{border-bottom:1px solid var(--linea);margin-bottom:10px}
+details.paso p{margin:.5em 0}
+iframe.demo{width:100%;height:520px;border:1px solid var(--linea);border-radius:12px;background:#fff}
+</style><body><div class="hero"><div class="wrap"><a class="back" href="index.html">← Volver</a><h1>Práctica HTML 1 · Web de viajes</h1></div></div>
+<div class="wrap">
+<p>Cinco páginas en varias carpetas, enlazadas entre sí con rutas relativas. Las fotos son de muestra: cambia las tuyas en <code>img/</code>.</p>
+<h2>Así queda</h2>
+<iframe class="demo" src="practicas/p1-viajes/index.html" title="Resultado: Web de viajes" loading="lazy"></iframe>
+<p><a href="practicas/p1-viajes/index.html">Abrir en otra pestaña</a></p>
+<h2>Cómo se hace, paso a paso</h2>
+<details class="paso"><summary>Antes de empezar: carpetas y archivos</summary><p>La práctica queda con estos archivos. En el HTML la ruta se escribe desde el HTML (<code>img/foto.svg</code>); en el CSS, desde la carpeta <code>css/</code>, hay que subir un nivel (<code>../img/foto.svg</code>).</p><pre><code>contacto/contacto.html
+destinos/asia/tokio.html
+destinos/europa/paris.html
+destinos/europa/roma.html
+img/paris.jpg
+img/roma.jpg
+img/tokio.jpg
+index.html</code></pre></details><details class="paso"><summary>Paso 1 · Carpetas</summary><p><code>../</code> sube una carpeta. Desde <code>destinos/europa/roma.html</code> la portada está en <code>../../index.html</code>.</p></details><details class="paso"><summary>Paso 2 · Portada</summary><p><code>&lt;br&gt;</code> pone cada enlace en su línea y <code>#comer</code> abre Roma por esa sección.</p><p><small>index.html</small></p><pre><code>&lt;h1&gt;Mis viajes&lt;/h1&gt;
+&lt;p&gt;Aquí guardo los sitios que quiero conocer. Elige un destino y descubre qué ver y dónde comer.&lt;/p&gt;
+&lt;h2&gt;Europa&lt;/h2&gt;
+&lt;a href="destinos/europa/roma.html"&gt;Roma&lt;/a&gt;&lt;br&gt;
+&lt;a href="destinos/europa/roma.html#comer"&gt;Dónde comer en Roma&lt;/a&gt;&lt;br&gt;
+&lt;a href="destinos/europa/paris.html"&gt;París&lt;/a&gt;&lt;br&gt;
+&lt;h2&gt;Asia&lt;/h2&gt;
+&lt;a href="destinos/asia/tokio.html"&gt;Tokio&lt;/a&gt;
+&lt;h6&gt;&lt;a href="contacto/contacto.html"&gt;Contacto&lt;/a&gt;&lt;/h6&gt;</code></pre></details><details class="paso"><summary>Paso 3 · Páginas de destino</summary><p>Haz Roma, compruébala y copia el resto cambiando textos y rutas. <code>download</code> descarga la foto y <code>target="_blank"</code> abre otra pestaña.</p><p><small>destinos/europa/roma.html</small></p><pre><code>&lt;h1 id="arriba"&gt;Roma&lt;/h1&gt;
+&lt;a href="#ver"&gt;Qué ver&lt;/a&gt; | &lt;a href="#comer"&gt;Dónde comer&lt;/a&gt;
+&lt;h2 id="ver"&gt;Qué ver&lt;/h2&gt;
+&lt;p&gt;Coliseo&lt;br&gt;Fontana di Trevi&lt;br&gt;Foro Romano&lt;/p&gt;
+&lt;h3 id="comer"&gt;Dónde comer&lt;/h3&gt;
+&lt;p&gt;En el barrio de Trastevere, prueba la pasta carbonara.&lt;/p&gt;
+&lt;p&gt;&lt;a href="../../img/roma.jpg" download&gt;Descargar foto de Roma&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://es.wikipedia.org/wiki/Roma" target="_blank"&gt;Roma en Wikipedia&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="#arriba"&gt;Volver arriba&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;
+  &lt;a href="../../index.html"&gt;Portada&lt;/a&gt; |
+  &lt;a href="paris.html"&gt;París&lt;/a&gt; |
+  &lt;a href="../asia/tokio.html"&gt;Tokio&lt;/a&gt; |
+  &lt;a href="../../contacto/contacto.html"&gt;Contacto&lt;/a&gt;
+&lt;/p&gt;</code></pre></details><details class="paso"><summary>Paso 4 · Contacto</summary><p><code>mailto:</code> abre el programa de correo.</p><p><small>contacto/contacto.html</small></p><pre><code>&lt;h1&gt;Contacto&lt;/h1&gt;
+&lt;p&gt;Nombre: Tu nombre&lt;br&gt;
+Curso: 1.º DAW&lt;br&gt;
+Correo: viajera@ejemplo.com&lt;/p&gt;
+&lt;p&gt;&lt;a href="mailto:viajera@ejemplo.com"&gt;Escríbeme&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="../index.html"&gt;Volver a la portada&lt;/a&gt;&lt;/p&gt;</code></pre></details><details class="paso"><summary>Paso 5 · Comprobación</summary><p>Recorre todos los enlaces desde <code>index.html</code>, descarga las 3 fotos y comprime la carpeta. Si te sobra tiempo, añade <code>destinos/asia/kioto.html</code>.</p></details>
+<h2>Código completo</h2>
+<details class="paso"><summary>Ver todos los archivos</summary><p><strong>index.html</strong></p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+&lt;title&gt;Mis viajes&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Mis viajes&lt;/h1&gt;
+&lt;p&gt;Aquí guardo los sitios que quiero conocer. Elige un destino y descubre qué ver y dónde comer.&lt;/p&gt;
+&lt;h2&gt;Europa&lt;/h2&gt;
+&lt;a href="destinos/europa/roma.html"&gt;Roma&lt;/a&gt;&lt;br&gt;
+&lt;a href="destinos/europa/roma.html#comer"&gt;Dónde comer en Roma&lt;/a&gt;&lt;br&gt;
+&lt;a href="destinos/europa/paris.html"&gt;París&lt;/a&gt;&lt;br&gt;
+&lt;h2&gt;Asia&lt;/h2&gt;
+&lt;a href="destinos/asia/tokio.html"&gt;Tokio&lt;/a&gt;
+&lt;h6&gt;&lt;a href="contacto/contacto.html"&gt;Contacto&lt;/a&gt;&lt;/h6&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><p><strong>contacto/contacto.html</strong></p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+&lt;title&gt;Contacto&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Contacto&lt;/h1&gt;
+&lt;p&gt;Nombre: Tu nombre&lt;br&gt;
+Curso: 1.º DAW&lt;br&gt;
+Correo: viajera@ejemplo.com&lt;/p&gt;
+&lt;p&gt;&lt;a href="mailto:viajera@ejemplo.com"&gt;Escríbeme&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="../index.html"&gt;Volver a la portada&lt;/a&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><p><strong>destinos/asia/tokio.html</strong></p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+&lt;title&gt;Tokio&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1 id="arriba"&gt;Tokio&lt;/h1&gt;
+&lt;a href="#ver"&gt;Qué ver&lt;/a&gt; | &lt;a href="#comer"&gt;Dónde comer&lt;/a&gt;
+&lt;h2 id="ver"&gt;Qué ver&lt;/h2&gt;
+&lt;p&gt;Templo Senso-ji&lt;br&gt;Cruce de Shibuya&lt;br&gt;Parque Ueno&lt;/p&gt;
+&lt;h3 id="comer"&gt;Dónde comer&lt;/h3&gt;
+&lt;p&gt;En Shinjuku, un bol de ramen en una barra pequeña.&lt;/p&gt;
+&lt;p&gt;&lt;a href="../../img/tokio.jpg" download&gt;Descargar foto de Tokio&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://es.wikipedia.org/wiki/Tokio" target="_blank"&gt;Tokio en Wikipedia&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="#arriba"&gt;Volver arriba&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;
+  &lt;a href="../../index.html"&gt;Portada&lt;/a&gt; |
+  &lt;a href="../europa/roma.html"&gt;Roma&lt;/a&gt; |
+  &lt;a href="../europa/paris.html"&gt;París&lt;/a&gt; |
+  &lt;a href="../../contacto/contacto.html"&gt;Contacto&lt;/a&gt;
+&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><p><strong>destinos/europa/paris.html</strong></p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+&lt;title&gt;París&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1 id="arriba"&gt;París&lt;/h1&gt;
+&lt;a href="#ver"&gt;Qué ver&lt;/a&gt; | &lt;a href="#comer"&gt;Dónde comer&lt;/a&gt;
+&lt;h2 id="ver"&gt;Qué ver&lt;/h2&gt;
+&lt;p&gt;Torre Eiffel&lt;br&gt;Museo del Louvre&lt;br&gt;Montmartre&lt;/p&gt;
+&lt;h3 id="comer"&gt;Dónde comer&lt;/h3&gt;
+&lt;p&gt;En el Barrio Latino hay creperías baratas.&lt;/p&gt;
+&lt;p&gt;&lt;a href="../../img/paris.jpg" download&gt;Descargar foto de París&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://es.wikipedia.org/wiki/Par%C3%ADs" target="_blank"&gt;París en Wikipedia&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="#arriba"&gt;Volver arriba&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;
+  &lt;a href="../../index.html"&gt;Portada&lt;/a&gt; |
+  &lt;a href="roma.html"&gt;Roma&lt;/a&gt; |
+  &lt;a href="../asia/tokio.html"&gt;Tokio&lt;/a&gt; |
+  &lt;a href="../../contacto/contacto.html"&gt;Contacto&lt;/a&gt;
+&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><p><strong>destinos/europa/roma.html</strong></p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+&lt;title&gt;Roma&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1 id="arriba"&gt;Roma&lt;/h1&gt;
+&lt;a href="#ver"&gt;Qué ver&lt;/a&gt; | &lt;a href="#comer"&gt;Dónde comer&lt;/a&gt;
+&lt;h2 id="ver"&gt;Qué ver&lt;/h2&gt;
+&lt;p&gt;Coliseo&lt;br&gt;Fontana di Trevi&lt;br&gt;Foro Romano&lt;/p&gt;
+&lt;h3 id="comer"&gt;Dónde comer&lt;/h3&gt;
+&lt;p&gt;En el barrio de Trastevere, prueba la pasta carbonara.&lt;/p&gt;
+&lt;p&gt;&lt;a href="../../img/roma.jpg" download&gt;Descargar foto de Roma&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://es.wikipedia.org/wiki/Roma" target="_blank"&gt;Roma en Wikipedia&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="#arriba"&gt;Volver arriba&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;
+  &lt;a href="../../index.html"&gt;Portada&lt;/a&gt; |
+  &lt;a href="paris.html"&gt;París&lt;/a&gt; |
+  &lt;a href="../asia/tokio.html"&gt;Tokio&lt;/a&gt; |
+  &lt;a href="../../contacto/contacto.html"&gt;Contacto&lt;/a&gt;
+&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details>
+<a class="next" href="index.html">Volver a Lenguaje de Marcas</a></div><script src="../tema.js"></script><script src="../acceso.js"></script><script src="../plegar.js"></script></body></html>

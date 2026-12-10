@@ -1,0 +1,26 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background-color: #dfe7ef;
+  color: #1f2a37;
+}
+.ficha {
+  width: 90%;
+  max-width: 400px;
+  min-width: 260px;
+  margin: 30px auto;
+  padding: 20px;
+  background-color: #ffffff;
+  border-radius: 14px;
+}
+.icono { max-height: 64px; width: auto; }
+.captura { max-width: 100%; height: auto; }
+.barra { height: 14px; background-color: #e0e0e0; border-radius: 7px; }
+.usado { width: 68%; height: 100%; background-color: #ff6b6b; border-radius: 7px; }
+.descripcion {
+  min-height: 80px;
+  margin-top: 16px;
+  padding: 10px 14px;
+  background-color: #f2f5f8;
+  border-left: 4px solid #2a9d8f;
+}

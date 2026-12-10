@@ -1,0 +1,22 @@
+body {
+  background-color: #f4f7fb;
+  color: #22313f;
+}
+table {
+  background-color: #ffffff;
+  border: 3px solid #2e86de;
+  border-radius: 12px;
+  border-spacing: 4px;
+}
+caption { color: #2e86de; }
+th {
+  background-color: #2e86de;
+  color: #ffffff;
+  border: 1px solid #2e86de;
+  padding: 10px;
+}
+td {
+  border: 1px solid #a5c8f0;
+  padding: 10px;
+}
+tr:nth-child(3) td { background-color: #fff3c4; }

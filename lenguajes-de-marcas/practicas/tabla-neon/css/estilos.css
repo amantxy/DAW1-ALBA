@@ -1,0 +1,49 @@
+body {
+  background-color: #0b0420;
+  background-image: url("../img/rejilla.svg");
+  color: #e8e6ff;
+}
+h1 {
+  color: #ff2fd6;
+  border-bottom: 3px solid #00f0ff;
+}
+table {
+  border: 6px double #00f0ff;
+  border-radius: 18px;
+  background-color: rgba(11, 4, 32, 0.9);
+}
+caption {
+  color: #f8ff3a;
+}
+th {
+  background-color: #00f0ff;
+  color: #0b0420;
+  border: 2px solid #00f0ff;
+  border-radius: 8px;
+}
+td {
+  border: 2px solid #ff2fd6;
+  border-radius: 8px;
+}
+.puntos {
+  border-style: dashed;
+}
+.oro td {
+  color: #f8ff3a;
+  border-color: #f8ff3a;
+  background-color: rgba(248, 255, 58, 0.12);
+}
+.plata td {
+  color: #ffffff;
+  border-color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+.bronce td {
+  color: #ff9a3c;
+  border-color: #ff9a3c;
+  background-color: rgba(255, 154, 60, 0.12);
+}
+tfoot td {
+  color: #39ff14;
+  border: 2px dotted #39ff14;
+}

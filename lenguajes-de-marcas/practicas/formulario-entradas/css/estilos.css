@@ -1,0 +1,50 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #1b1035;
+  color: #2b1d3a;
+}
+.compra {
+  width: 100%;
+  max-width: 420px;
+  margin: 40px auto;
+  padding: 28px;
+  background-color: #fff6e5;
+  border: 3px solid #ff5d8f;
+  border-radius: 16px;
+}
+h1 { margin: 0 0 4px; }
+.info {
+  color: #6b5a7a;
+  margin: 0 0 20px;
+}
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+.campo { margin-bottom: 16px; }
+input[type="text"], input[type="email"], input[type="number"], select {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid #d9c7e8;
+  border-radius: 8px;
+  background-color: #ffffff;
+  font-size: 16px;
+}
+input:focus, select:focus {
+  border-color: #ff5d8f;
+  outline: none;
+}
+button {
+  width: 100%;
+  padding: 14px;
+  background-color: #ff5d8f;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+}
+button:hover { background-color: #e0457a; }

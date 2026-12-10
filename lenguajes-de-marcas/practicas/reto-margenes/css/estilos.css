@@ -1,0 +1,26 @@
+body {
+  margin: 0;
+  background-color: #f5efe6;
+  color: #3e2c1c;
+}
+h1 {
+  width: 400px;
+  margin: 30px auto 10px;
+  text-align: center;
+}
+.tablon {
+  width: 400px;
+  margin: 0 auto;
+  background-color: #c8a27a;
+  border: 6px solid #8b5e34;
+  border-radius: 10px;
+}
+.nota {
+  width: 220px;
+  border: 2px solid #3e2c1c;
+  border-radius: 6px;
+}
+.nota p { margin: 12px 16px; }
+.amarilla { background-color: #fff59d; margin: 20px 0 0 20px; }
+.rosa { background-color: #ffc1d6; margin: 16px auto 0; }
+.verde { background-color: #c5f0b9; margin: 16px 20px 20px auto; }

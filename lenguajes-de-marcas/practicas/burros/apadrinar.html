@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apadrina · Apadrina un burro</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<header class="cabecera">
+  <h1>Apadrina un burro</h1>
+  <p class="lema">Él no te va a juzgar. Tú tampoco a él.</p>
+  <a class="boton-cabecera" href="apadrinar.html">Quiero un burro</a>
+</header>
+<nav class="menu">
+  <ul>
+    <li><a href="index.html">Presentación</a></li>
+    <li><a href="burros.html">Burros</a>
+      <ul class="submenu">
+        <li><a href="burros.html#rebuzno">Rebuzno</a></li>
+        <li><a href="burros.html#lola">Lola Mento</a></li>
+        <li><a href="burros.html#pancho">Pancho</a></li>
+      </ul>
+    </li>
+    <li><a href="apadrinar.html" class="actual">Apadrina</a></li>
+    <li><a href="contacto.html">Contacto</a></li>
+  </ul>
+</nav>
+<main class="contenido">
+  <section id="apadrinar">
+    <h2>Apadrina (sin papeleo absurdo)</h2>
+    <form class="formulario" action="#" method="post">
+      <div class="campo"><label for="nombre">Tu nombre</label><input type="text" id="nombre" name="nombre" required></div>
+      <div class="campo"><label for="correo">Tu correo</label><input type="email" id="correo" name="correo" required></div>
+      <div class="campo"><label for="burro">Tu burro</label>
+        <select id="burro" name="burro"><option>Rebuzno</option><option>Lola Mento</option><option>Pancho</option></select></div>
+      <div class="campo"><label for="cuota">Cuota al mes (€)</label><input type="number" id="cuota" name="cuota" min="5" value="8"></div>
+      <button type="submit">Lo quiero</button>
+    </form>
+  </section>
+</main>
+<footer class="pie">
+  <p>Santuario Orejas Largas · Cuidando burros jubilados desde 2015.</p>
+  <p class="enlaces"><a href="#">Volver arriba</a> <a href="apadrinar.html">Apadrina</a> <a href="contacto.html">Contacto</a></p>
+  <p class="copy">© 2026 Santuario Orejas Largas. Ningún burro fue molestado para hacer esta web.</p>
+</footer>
+</body>
+</html>

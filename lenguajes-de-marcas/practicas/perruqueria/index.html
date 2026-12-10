@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Perruquería</title>
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<header>
+  <div class="marca">
+    <img src="img/logo.svg" width="60" height="60" alt="Logo">
+    <strong>La Perruquería</strong> · Peluquería canina
+  </div>
+  <nav>
+    <a href="#servicios">Servicios</a>
+    <a href="#tarifas">Tarifas</a>
+    <a href="#equipo">Equipo</a>
+    <a href="#preguntas">Preguntas</a>
+    <a href="#cita">Pide cita</a>
+  </nav>
+</header>
+
+<section class="portada">
+  <div class="recuadro">
+    <h1>Tu perro sale guapo o le lavamos otra vez</h1>
+    <p>Baño, corte y uñas en el centro de Ourense. Sin jaulas y sin prisas.</p>
+    <div><a href="#cita">Reserva tu cita</a></div>
+  </div>
+</section>
+
+<main>
+  <section class="servicios huellas" id="servicios">
+    <h2>Servicios</h2>
+    <p>Elige lo que necesita tu perro. Las tres fichas miden lo mismo.</p>
+    <div class="ficha bano">
+      <img src="img/bano.svg" width="120" height="120" alt="Baño completo">
+      <h3>Baño completo</h3>
+      <p>Champú según el tipo de pelo, secado con aire templado y perfume suave.</p>
+      <p class="precio">Desde 18 €</p>
+    </div>
+    <div class="ficha corte">
+      <img src="img/corte.svg" width="120" height="120" alt="Corte de pelo">
+      <h3>Corte de pelo</h3>
+      <p>Corte a tijera o a máquina. Incluye baño, cepillado y limpieza de oídos.</p>
+      <p class="precio">Desde 30 €</p>
+    </div>
+    <div class="ficha unas">
+      <img src="img/unas.svg" width="120" height="120" alt="Corte de uñas · Oferta del mes">
+      <h3>Corte de uñas · Oferta del mes</h3>
+      <p>Corte y limado de uñas. Este mes, gratis con cualquier baño.</p>
+      <p class="precio">8 €</p>
+    </div>
+  </section>
+
+  <section id="tarifas">
+    <h2>Tarifas</h2>
+    <table>
+      <caption>Precios según el tamaño del perro (IVA incluido)</caption>
+      <tr><th>Servicio</th><th>Pequeño<br>(hasta 10 kg)</th><th>Mediano<br>(10 a 25 kg)</th><th>Grande<br>(más de 25 kg)</th></tr>
+      <tr><td>Baño</td><td>18 €</td><td>24 €</td><td>32 €</td></tr>
+      <tr><td>Corte</td><td>30 €</td><td>38 €</td><td>48 €</td></tr>
+      <tr><td>Uñas</td><td colspan="3">8 € para todos los tamaños</td></tr>
+    </table>
+  </section>
+
+  <section class="equipo huellas" id="equipo">
+    <h2>El equipo</h2>
+    <div class="tarjeta">
+      <img src="img/lucia.svg" width="120" height="120" alt="Lucía">
+      <h3>Lucía</h3>
+      <p>Especialista en razas de pelo largo. Lleva 12 años con tijeras en la mano.</p>
+    </div>
+    <div class="tarjeta">
+      <img src="img/marcos.svg" width="120" height="120" alt="Marcos">
+      <h3>Marcos</h3>
+      <p>Se encarga de los perros nerviosos. Tiene premios para todos.</p>
+    </div>
+    <div class="tarjeta vacante">
+      <img src="img/vacante.svg" width="120" height="120" alt="¿Tú?">
+      <h3>¿Tú?</h3>
+      <p>Buscamos auxiliar de peluquería. Envía tu currículum desde el formulario.</p>
+    </div>
+  </section>
+
+  <section id="preguntas">
+    <h2>Preguntas frecuentes</h2>
+    <details open>
+      <summary>¿Cuánto tarda un baño?</summary>
+      <p>Una hora en perros pequeños y hora y media en los grandes.</p>
+    </details>
+    <details>
+      <summary>¿Puedo quedarme mientras lo bañáis?</summary>
+      <p>Sí. Hay una sala de espera con cristal y café.</p>
+    </details>
+    <details>
+      <summary>¿Atendéis gatos?</summary>
+      <p>No. Solo perros, de cualquier tamaño y raza.</p>
+    </details>
+  </section>
+
+  <section id="cita">
+    <h2>Pide cita</h2>
+    <form action="#">
+      <fieldset>
+        <legend>Datos del dueño</legend>
+        <div class="campo"><label for="nombre">Nombre</label><br><input type="text" id="nombre" name="nombre" required></div>
+        <div class="campo"><label for="tel">Teléfono</label><br><input type="tel" id="tel" name="telefono" pattern="[0-9]{9}" placeholder="600123456" required></div>
+        <div class="campo"><label for="email">Email</label><br><input type="email" id="email" name="email" placeholder="tu@correo.com"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Datos del perro</legend>
+        <div class="campo"><label for="perro">Nombre del perro</label><br><input type="text" id="perro" name="perro" required></div>
+        <div class="campo"><label for="raza">Raza</label><br>
+        <select id="raza" name="raza">
+          <optgroup label="Pequeño">
+            <option>Chihuahua</option>
+            <option>Yorkshire</option>
+            <option>Bichón maltés</option>
+          </optgroup>
+          <optgroup label="Mediano">
+            <option>Beagle</option>
+            <option>Cocker</option>
+            <option>Border collie</option>
+          </optgroup>
+          <optgroup label="Grande">
+            <option>Golden retriever</option>
+            <option>Pastor alemán</option>
+            <option>Mastín</option>
+          </optgroup>
+        </select></div>
+        <div class="campo"><label for="dia">Día de la cita</label><br><input type="date" id="dia" name="dia" required></div>
+      </fieldset>
+      <fieldset>
+        <legend>Servicios</legend>
+        <div class="campo"><input type="checkbox" id="s1" name="bano" checked> <label for="s1">Baño</label>
+          <input type="checkbox" id="s2" name="corte"> <label for="s2">Corte</label>
+          <input type="checkbox" id="s3" name="unas"> <label for="s3">Uñas</label></div>
+        <div class="campo"><label for="obs">Observaciones</label><br><textarea id="obs" name="obs" rows="4" cols="50" placeholder="Alergias, carácter, si muerde..."></textarea></div>
+      </fieldset>
+      <div class="botones"><input type="submit" value="Pedir cita"> <input type="reset" value="Borrar"></div>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <div class="horario">
+    <h3>Horario</h3>
+    <dl>
+      <dt>Lunes a viernes</dt><dd>10:00 a 14:00 y 16:30 a 20:00</dd>
+      <dt>Sábados</dt><dd>10:00 a 14:00</dd>
+    </dl>
+  </div>
+  <div class="direccion">
+    <h3>Dirección</h3>
+    <p>Rúa do Paseo, 23 · 32003 Ourense<br>Teléfono: 988 000 000</p>
+  </div>
+  <p class="copy">© 2026 La Perruquería. Ilustraciones propias en SVG.</p>
+</footer>
+</body>
+</html>

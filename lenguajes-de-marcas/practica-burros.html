@@ -1,0 +1,895 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Práctica 28.1 · Apadrina un burro</title><style>
+:root{--bg:#f6f3ef;--hoja:#fff;--tinta:#1d1812;--suave:#6a5d50;--linea:#e6dccf;--c:#c2410c;--cs:#fdeee3}
+@media (prefers-color-scheme:dark){:root{--bg:#15110d;--hoja:#1e1812;--tinta:#efe6db;--suave:#b3a493;--linea:#3a2e22;--c:#ff9a55;--cs:#3a2114;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tinta);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hero{background:var(--c);color:#fff;padding:22px 0 20px}@media (prefers-color-scheme:dark){.hero{color:#1f0e04}}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 60px max(16px,env(safe-area-inset-left))}
+.hero .wrap{padding-bottom:0}.hero h1{margin:4px 0 0;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.back{color:inherit;font-weight:600;text-decoration:none;font-size:.92rem;display:inline-block;padding:6px 0}
+nav.toc{background:var(--hoja);border:1px solid var(--linea);border-radius:12px;margin:18px 0;padding:6px 16px}
+nav.toc summary{cursor:pointer;font-weight:700;color:var(--c);padding:10px 0;min-height:44px}
+nav.toc a{display:block;padding:7px 0;color:inherit;text-decoration:none;border-top:1px solid var(--linea)}
+nav.toc a:hover{color:var(--c)}
+h2{color:var(--c);margin:2.2em 0 .4em;padding-top:.4em;border-top:2px solid var(--linea);font-size:1.4rem;scroll-margin-top:8px}
+h3{margin:1.5em 0 .3em;font-size:1.1rem}
+code{background:var(--cs);border-radius:5px;padding:1px 6px;font:.88em ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+pre{background:var(--cs);border:1px solid var(--linea);border-left:4px solid var(--c);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.5}
+pre code{background:none;padding:0;overflow-wrap:normal;white-space:pre}
+.call{background:var(--cs);border:1px dashed var(--c);border-radius:10px;padding:12px 16px;margin:14px 0}
+.tw{overflow-x:auto;margin:12px 0}table{border-collapse:collapse;width:100%;font-size:.95rem;background:var(--hoja)}
+th,td{border:1px solid var(--linea);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--cs)}
+ul{padding-left:1.3em}li{margin:.25em 0}
+a.next{display:inline-block;margin-top:30px;padding:12px 18px;border-radius:10px;background:var(--c);color:#fff;text-decoration:none;font-weight:600}
+@media (prefers-color-scheme:dark){a.next{color:#1f0e04}}
+
+details.paso{background:var(--hoja);border:1px solid var(--linea);border-radius:12px;margin:12px 0;padding:4px 16px}
+details.paso summary{cursor:pointer;font-weight:700;color:var(--c);padding:12px 0;min-height:44px}
+details.paso[open] summary{border-bottom:1px solid var(--linea);margin-bottom:10px}
+details.paso p{margin:.5em 0}
+iframe.demo{width:100%;height:520px;border:1px solid var(--linea);border-radius:12px;background:#fff}
+</style><body><div class="hero"><div class="wrap"><a class="back" href="index.html">← Volver</a><h1>Práctica 28.1 · Apadrina un burro</h1></div></div>
+<div class="wrap">
+<p>Web completa de 4 páginas con cabecera, menú y pie comunes y una sola hoja de estilos.</p>
+<h2>Así queda</h2>
+<iframe class="demo" src="practicas/burros/index.html" title="Resultado: Apadrina un burro" loading="lazy"></iframe>
+<p><a href="practicas/burros/index.html">Abrir en otra pestaña</a></p>
+<h2>Cómo se hace, paso a paso</h2>
+<details class="paso"><summary>Antes de empezar: carpetas y archivos</summary><p>La práctica queda con estos archivos. En el HTML la ruta se escribe desde el HTML (<code>img/foto.svg</code>); en el CSS, desde la carpeta <code>css/</code>, hay que subir un nivel (<code>../img/foto.svg</code>).</p><pre><code>apadrinar.html
+burros.html
+contacto.html
+css/estilos.css
+img/cabecera.svg
+img/lola.svg
+img/pancho.svg
+img/rebuzno.svg
+index.html</code></pre></details>
+<h2>0 · Estructura</h2>
+<details class="paso"><summary>Paso 1 · Crea la carpeta del proyecto</summary><p>Crea <code>apadrina_un_burro</code> con las subcarpetas <code>css</code> e <code>img</code>. Nombres en minúsculas, sin espacios ni tildes.</p></details><details class="paso"><summary>Paso 2 · Escribe el esqueleto de index.html</summary><p>El esqueleto: <code>lang="es"</code>, UTF-8, viewport, título y enlace al CSS. Carpetas: <code>css/</code> e <code>img/</code>; las cuatro páginas, sueltas en la raíz.</p></details><details class="paso"><summary>Paso 3 · Crea la hoja de estilos y comprueba el enlace</summary><p>Crea <code>css/estilos.css</code>. Para probar el enlace escribe <code>body { background-color: #ff3e7f; }</code>, recarga y, si se ve rosa, bórralo.</p></details>
+<h2>1 · Cabecera</h2>
+<details class="paso"><summary>Paso 1 · Enlaza la fuente de los títulos</summary><p>Bebas Neue se enlaza en el <code>head</code> de las cuatro páginas.</p><p><small>index.html</small></p><pre><code>&lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;display=swap"&gt;</code></pre></details><details class="paso"><summary>Paso 2 · Escribe el HTML de la cabecera</summary><p>La cabecera común de las cuatro páginas.</p><p><small>index.html</small></p><pre><code>&lt;header class="cabecera"&gt;
+  &lt;h1&gt;Apadrina un burro&lt;/h1&gt;
+  &lt;p class="lema"&gt;Él no te va a juzgar. Tú tampoco a él.&lt;/p&gt;
+  &lt;a class="boton-cabecera" href="apadrinar.html"&gt;Quiero un burro&lt;/a&gt;
+&lt;/header&gt;</code></pre></details><details class="paso"><summary>Paso 3 · Prepara la página</summary><p>Estilo general y fuente de los títulos.</p><p><small>css/estilos.css</small></p><pre><code>* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background-color: #141414;
+  color: #f5f0e6;
+  font-family: Arial, Helvetica, sans-serif;
+}</code></pre></details><details class="paso"><summary>Paso 4 · Pon la imagen de fondo de la cabecera</summary><p><code>center / cover</code>: centrada y cubriendo toda la caja, en una línea.</p><p><small>css/estilos.css</small></p><pre><code>.cabecera {
+  background: #3b2a1a url("../img/cabecera.svg") no-repeat center / cover;
+  padding: 90px 20px;
+  text-align: center;
+}</code></pre></details><details class="paso"><summary>Paso 5 · Dale actitud al título</summary><p>Sombra sin difuminar: parece un rótulo pintado.</p><p><small>css/estilos.css</small></p><pre><code>.cabecera h1 {
+  font-size: 80px;
+  color: #ffe14d;
+  margin: 0;
+  text-shadow: 4px 4px 0 #ff3e7f;
+}</code></pre></details><details class="paso"><summary>Paso 6 · Ajusta el lema</summary><p>El lema.</p><p><small>css/estilos.css</small></p><pre><code>.lema {
+  font-size: 20px;
+  font-style: italic;
+  margin: 10px 0 24px;
+}</code></pre></details><details class="paso"><summary>Paso 7 · Convierte el enlace en un botón</summary><p><code>inline-block</code> para que el padding ocupe sitio.</p><p><small>css/estilos.css</small></p><pre><code>.boton-cabecera {
+  display: inline-block;
+  padding: 12px 26px;
+  background-color: #ff3e7f;
+  color: #141414;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 3px solid #141414;
+}
+.boton-cabecera:hover { background-color: #ffe14d; }</code></pre></details>
+<h2>2 · Menú</h2>
+<details class="paso"><summary>Paso 1 · Escribe el HTML del menú</summary><p>El menú con su submenú. <code>class="actual"</code> marca la página en la que estás.</p><p><small>index.html</small></p><pre><code>&lt;nav class="menu"&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="index.html" class="actual"&gt;Presentación&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="burros.html"&gt;Burros&lt;/a&gt;
+      &lt;ul class="submenu"&gt;
+        &lt;li&gt;&lt;a href="burros.html#rebuzno"&gt;Rebuzno&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="burros.html#lola"&gt;Lola Mento&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="burros.html#pancho"&gt;Pancho&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;&lt;a href="apadrinar.html"&gt;Apadrina&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="contacto.html"&gt;Contacto&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre></details><details class="paso"><summary>Paso 2 · Quita el aspecto de lista</summary><p>Quita el aspecto de lista.</p><p><small>css/estilos.css</small></p><pre><code>.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.menu {
+  background-color: #ffe14d;
+  text-align: center;
+}</code></pre></details><details class="paso"><summary>Paso 3 · Pon los enlaces en fila</summary><p>Enlaces en fila que se invierten con el ratón.</p><p><small>css/estilos.css</small></p><pre><code>nav li { display: inline-block; }
+nav a {
+  display: block;
+  padding: 16px 22px;
+  color: #141414;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+nav a:hover {
+  background-color: #141414;
+  color: #ffe14d;
+}</code></pre></details><details class="paso"><summary>Paso 4 · Esconde el submenú y colócalo debajo de Burros</summary><p>Submenú oculto bajo «Burros».</p><p><small>css/estilos.css</small></p><pre><code>nav li { position: relative; }
+.menu .submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 180px;
+  background-color: #141414;
+  text-align: left;
+  z-index: 20;
+}</code></pre></details><details class="paso"><summary>Paso 5 · Despliega el submenú</summary><p>Se muestra al pasar el ratón. <code>.submenu a:hover</code> es más específico que <code>nav a:hover</code>.</p><p><small>css/estilos.css</small></p><pre><code>nav li:hover .submenu { display: block; }
+.submenu li { display: block; }
+.submenu a { color: #ffe14d; }
+.submenu a:hover {
+  background-color: #ff3e7f;
+  color: #141414;
+}</code></pre></details><details class="paso"><summary>Paso 6 · Marca la página actual</summary><p>La página actual, siempre invertida.</p><p><small>css/estilos.css</small></p><pre><code>nav a.actual {
+  background-color: #141414;
+  color: #ffe14d;
+}</code></pre></details><details class="paso"><summary>Paso 7 · Deja el menú pegado arriba</summary><p><code>sticky</code>: baja con la página hasta tocar arriba y ahí se queda.</p><p><small>css/estilos.css</small></p><pre><code>.menu {
+  /* … */
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}</code></pre></details>
+<h2>3 · Pie</h2>
+<details class="paso"><summary>Paso 1 · Escribe el HTML del pie</summary><p>El pie común.</p><p><small>index.html</small></p><pre><code>&lt;footer class="pie"&gt;
+  &lt;p&gt;Santuario Orejas Largas · Cuidando burros jubilados desde 2015.&lt;/p&gt;
+  &lt;p class="enlaces"&gt;&lt;a href="#"&gt;Volver arriba&lt;/a&gt; &lt;a href="apadrinar.html"&gt;Apadrina&lt;/a&gt; &lt;a href="contacto.html"&gt;Contacto&lt;/a&gt;&lt;/p&gt;
+  &lt;p class="copy"&gt;© 2026 Santuario Orejas Largas. Ningún burro fue molestado para hacer esta web.&lt;/p&gt;
+&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details><details class="paso"><summary>Paso 2 · Pinta el pie</summary><p>El pie.</p><p><small>css/estilos.css</small></p><pre><code>.pie {
+  background-color: #ffe14d;
+  color: #141414;
+  text-align: center;
+  padding: 30px 20px;
+}
+.pie p { margin: 0 0 8px; }</code></pre></details><details class="paso"><summary>Paso 3 · Da estilo a los enlaces y al copyright</summary><p>Enlaces y copyright del pie.</p><p><small>css/estilos.css</small></p><pre><code>.pie a {
+  color: #141414;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin: 0 10px;
+}
+.pie a:hover { color: #ff3e7f; }
+.copy {
+  font-size: 13px;
+  opacity: 0.7;
+}</code></pre></details>
+<h2>4 · Presentación</h2>
+<details class="paso"><summary>Paso 1 · Escribe el HTML de la presentación</summary><p>El contenido propio de la portada.</p><p><small>index.html</small></p><pre><code>&lt;main class="contenido"&gt;
+  &lt;section id="presentacion"&gt;
+    &lt;h2&gt;Esto va de burros&lt;/h2&gt;
+    &lt;p&gt;En el Santuario Orejas Largas viven burros que ya han trabajado bastante. Ahora su único oficio es comer, dormir y dejarse rascar.&lt;/p&gt;
+    &lt;p&gt;Apadrinar uno cuesta poco y te garantiza &lt;span class="subrayado"&gt;la cara más digna del mundo&lt;/span&gt; mirándote cuando vengas a verlo.&lt;/p&gt;
+    &lt;div class="cifras"&gt;
+      &lt;div class="cifra"&gt;&lt;span class="numero"&gt;37&lt;/span&gt; burros jubilados&lt;/div&gt;
+      &lt;div class="cifra"&gt;&lt;span class="numero"&gt;112&lt;/span&gt; padrinos&lt;/div&gt;
+      &lt;div class="cifra"&gt;&lt;span class="numero"&gt;0&lt;/span&gt; prisas&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</code></pre></details><details class="paso"><summary>Paso 2 · Centra el contenido</summary><p>Contenido centrado.</p><p><small>css/estilos.css</small></p><pre><code>.contenido {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+section { padding: 50px 0; }</code></pre></details><details class="paso"><summary>Paso 3 · Da estilo al título y al texto</summary><p>Títulos de sección y texto.</p><p><small>css/estilos.css</small></p><pre><code>section h2 {
+  font-size: 48px;
+  color: #ffe14d;
+  margin: 0 0 16px;
+}
+p {
+  font-size: 18px;
+  line-height: 1.6;
+}</code></pre></details><details class="paso"><summary>Paso 4 · Subraya con rotulador</summary><p>Subrayado de rotulador.</p><p><small>css/estilos.css</small></p><pre><code>.subrayado {
+  background-color: #ff3e7f;
+  color: #141414;
+  padding: 2px 6px;
+}</code></pre></details><details class="paso"><summary>Paso 5 · Pon las cifras en fila</summary><p>Las cifras en fila.</p><p><small>css/estilos.css</small></p><pre><code>.cifra {
+  display: inline-block;
+  width: 30%;
+  margin-right: 2%;
+  padding: 20px;
+  text-align: center;
+  border: 3px solid #ffe14d;
+}
+.numero {
+  display: block;
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-size: 56px;
+  color: #ff3e7f;
+}</code></pre></details><details class="paso"><summary>Paso 6 · Lleva el pie al fondo de la ventana</summary><p>Para que el pie quede siempre abajo: columna flexible del alto de la ventana.</p><p><small>css/estilos.css</small></p><pre><code>body {
+  /* … */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.contenido { flex: 1; }
+h1, h2, h3 {
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-weight: normal;
+  letter-spacing: 1px;
+}</code></pre></details><details class="paso"><summary>Paso 7 · Mira la página completa</summary><p>Mira <code>index.html</code> entera: cabecera, menú, presentación y pie.</p></details>
+<h2>5 · Burros</h2>
+<details class="paso"><summary>Paso 1 · Crea burros.html a partir de index.html</summary><p>Copia de <code>index.html</code>: cambian el título, la clase <code>actual</code> y el contenido principal.</p><p><small>burros.html</small></p><pre><code>&lt;header class="cabecera"&gt;
+  &lt;h1&gt;Apadrina un burro&lt;/h1&gt;
+  &lt;p class="lema"&gt;Él no te va a juzgar. Tú tampoco a él.&lt;/p&gt;
+  &lt;a class="boton-cabecera" href="apadrinar.html"&gt;Quiero un burro&lt;/a&gt;
+&lt;/header&gt;
+&lt;nav class="menu"&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="index.html"&gt;Presentación&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="burros.html" class="actual"&gt;Burros&lt;/a&gt;
+      &lt;ul class="submenu"&gt;
+        &lt;li&gt;&lt;a href="burros.html#rebuzno"&gt;Rebuzno&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="burros.html#lola"&gt;Lola Mento&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="burros.html#pancho"&gt;Pancho&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;&lt;a href="apadrinar.html"&gt;Apadrina&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="contacto.html"&gt;Contacto&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;
+&lt;main class="contenido"&gt;
+  &lt;section id="burros"&gt;
+    &lt;h2&gt;Burros que buscan padrino&lt;/h2&gt;
+    &lt;p&gt;Elige con el corazón. O con el estómago: todos aceptan zanahorias.&lt;/p&gt;
+    &lt;div class="burro" id="rebuzno"&gt;
+      &lt;span class="mote"&gt;Gruñón&lt;/span&gt;
+      &lt;img src="img/rebuzno.svg" width="220" height="160" alt="Rebuzno"&gt;
+      &lt;h3&gt;Rebuzno&lt;/h3&gt;
+      &lt;p&gt;Protesta por todo, pero si te vas te echa de menos.&lt;/p&gt;
+      &lt;p class="cuota"&gt;Desde 8 €/mes&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="burro" id="lola"&gt;
+      &lt;span class="mote"&gt;Diva&lt;/span&gt;
+      &lt;img src="img/lola.svg" width="220" height="160" alt="Lola Mento"&gt;
+      &lt;h3&gt;Lola Mento&lt;/h3&gt;
+      &lt;p&gt;Solo posa con gafas de sol. No le preguntes por qué.&lt;/p&gt;
+      &lt;p class="cuota"&gt;Desde 10 €/mes&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="burro" id="pancho"&gt;
+      &lt;span class="mote"&gt;Glotón&lt;/span&gt;
+      &lt;img src="img/pancho.svg" width="220" height="160" alt="Pancho"&gt;
+      &lt;h3&gt;Pancho&lt;/h3&gt;
+      &lt;p&gt;Se comió la gorra de un visitante. Y le gustó.&lt;/p&gt;
+      &lt;p class="cuota"&gt;Desde 6 €/mes&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+&lt;footer class="pie"&gt;
+  &lt;p&gt;Santuario Orejas Largas · Cuidando burros jubilados desde 2015.&lt;/p&gt;
+  &lt;p class="enlaces"&gt;&lt;a href="#"&gt;Volver arriba&lt;/a&gt; &lt;a href="apadrinar.html"&gt;Apadrina&lt;/a&gt; &lt;a href="contacto.html"&gt;Contacto&lt;/a&gt;&lt;/p&gt;
+  &lt;p class="copy"&gt;© 2026 Santuario Orejas Largas. Ningún burro fue molestado para hacer esta web.&lt;/p&gt;
+&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details><details class="paso"><summary>Paso 2 · Coloca las fichas una debajo de otra</summary><p>Una ficha debajo de otra. <code>scroll-margin-top</code> evita que el menú la tape al saltar.</p><p><small>css/estilos.css</small></p><pre><code>.burro {
+  width: 100%;
+  max-width: 600px;
+  margin-bottom: 40px;
+  padding: 20px;
+  background-color: #222222;
+  border: 3px solid #f5f0e6;
+  scroll-margin-top: 70px;
+}</code></pre></details><details class="paso"><summary>Paso 3 · Ajusta la ilustración</summary><p>La ilustración nunca se sale.</p><p><small>css/estilos.css</small></p><pre><code>.burro img {
+  max-width: 100%;
+  height: auto;
+  border: 3px solid #ffe14d;
+}</code></pre></details><details class="paso"><summary>Paso 4 · Cuelga el mote en la esquina</summary><p>La ficha es la referencia del mote.</p><p><small>css/estilos.css</small></p><pre><code>.burro {
+  /* … */
+  position: relative;
+}</code></pre><p>El mote cuelga de la esquina.</p><p><small>css/estilos.css</small></p><pre><code>.mote {
+  position: absolute;
+  top: -14px;
+  right: -10px;
+  background-color: #ff3e7f;
+  color: #141414;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border: 2px solid #141414;
+}</code></pre></details><details class="paso"><summary>Paso 5 · Da estilo al nombre y a la cuota</summary><p>Nombre y cuota.</p><p><small>css/estilos.css</small></p><pre><code>.burro h3 {
+  font-size: 32px;
+  color: #ffe14d;
+  margin: 10px 0 6px;
+}
+.cuota {
+  color: #ff3e7f;
+  font-weight: bold;
+}</code></pre></details><details class="paso"><summary>Paso 6 · Ilumina la ficha al pasar el ratón</summary><p>Borde rosa al pasar el ratón.</p><p><small>css/estilos.css</small></p><pre><code>.burro:hover { border-color: #ff3e7f; }</code></pre></details>
+<h2>6 · Apadrinar</h2>
+<details class="paso"><summary>Paso 1 · Crea apadrinar.html a partir de burros.html</summary><p>Otra copia: cambia el contenido por el formulario.</p><p><small>apadrinar.html</small></p><pre><code>&lt;header class="cabecera"&gt;
+  &lt;h1&gt;Apadrina un burro&lt;/h1&gt;
+  &lt;p class="lema"&gt;Él no te va a juzgar. Tú tampoco a él.&lt;/p&gt;
+  &lt;a class="boton-cabecera" href="apadrinar.html"&gt;Quiero un burro&lt;/a&gt;
+&lt;/header&gt;
+&lt;nav class="menu"&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="index.html"&gt;Presentación&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="burros.html"&gt;Burros&lt;/a&gt;
+      &lt;ul class="submenu"&gt;
+        &lt;li&gt;&lt;a href="burros.html#rebuzno"&gt;Rebuzno&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="burros.html#lola"&gt;Lola Mento&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="burros.html#pancho"&gt;Pancho&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;&lt;a href="apadrinar.html" class="actual"&gt;Apadrina&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="contacto.html"&gt;Contacto&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;
+&lt;main class="contenido"&gt;
+  &lt;section id="apadrinar"&gt;
+    &lt;h2&gt;Apadrina (sin papeleo absurdo)&lt;/h2&gt;
+    &lt;form class="formulario" action="#" method="post"&gt;
+      &lt;div class="campo"&gt;&lt;label for="nombre"&gt;Tu nombre&lt;/label&gt;&lt;input type="text" id="nombre" name="nombre" required&gt;&lt;/div&gt;
+      &lt;div class="campo"&gt;&lt;label for="correo"&gt;Tu correo&lt;/label&gt;&lt;input type="email" id="correo" name="correo" required&gt;&lt;/div&gt;
+      &lt;div class="campo"&gt;&lt;label for="burro"&gt;Tu burro&lt;/label&gt;
+        &lt;select id="burro" name="burro"&gt;&lt;option&gt;Rebuzno&lt;/option&gt;&lt;option&gt;Lola Mento&lt;/option&gt;&lt;option&gt;Pancho&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
+      &lt;div class="campo"&gt;&lt;label for="cuota"&gt;Cuota al mes (€)&lt;/label&gt;&lt;input type="number" id="cuota" name="cuota" min="5" value="8"&gt;&lt;/div&gt;
+      &lt;button type="submit"&gt;Lo quiero&lt;/button&gt;
+    &lt;/form&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+&lt;footer class="pie"&gt;
+  &lt;p&gt;Santuario Orejas Largas · Cuidando burros jubilados desde 2015.&lt;/p&gt;
+  &lt;p class="enlaces"&gt;&lt;a href="#"&gt;Volver arriba&lt;/a&gt; &lt;a href="apadrinar.html"&gt;Apadrina&lt;/a&gt; &lt;a href="contacto.html"&gt;Contacto&lt;/a&gt;&lt;/p&gt;
+  &lt;p class="copy"&gt;© 2026 Santuario Orejas Largas. Ningún burro fue molestado para hacer esta web.&lt;/p&gt;
+&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details><details class="paso"><summary>Paso 2 · Encierra el formulario en una caja</summary><p>La caja del formulario.</p><p><small>css/estilos.css</small></p><pre><code>.formulario {
+  width: 100%;
+  max-width: 560px;
+  padding: 28px;
+  background-color: #222222;
+  border: 3px solid #ffe14d;
+}</code></pre></details><details class="paso"><summary>Paso 3 · Coloca las etiquetas</summary><p>Etiquetas.</p><p><small>css/estilos.css</small></p><pre><code>.formulario label {
+  display: block;
+  color: #ffe14d;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+.campo { margin-bottom: 18px; }</code></pre></details><details class="paso"><summary>Paso 4 · Da el mismo aspecto a los cuatro campos</summary><p>Campos iguales en una regla.</p><p><small>css/estilos.css</small></p><pre><code>input[type="text"], input[type="email"], input[type="number"], select {
+  width: 100%;
+  padding: 12px;
+  background-color: #141414;
+  color: #f5f0e6;
+  font-size: 16px;
+  border: 2px solid #f5f0e6;
+}
+input:focus, select:focus {
+  border-color: #ff3e7f;
+  outline: none;
+}</code></pre></details><details class="paso"><summary>Paso 5 · Haz un botón que se haga notar</summary><p>Botón llamativo.</p><p><small>css/estilos.css</small></p><pre><code>button {
+  background-color: #ff3e7f;
+  color: #141414;
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-size: 26px;
+  letter-spacing: 2px;
+  padding: 12px 34px;
+  border: 3px solid #f5f0e6;
+}
+button:hover { background-color: #ffe14d; }</code></pre></details>
+<h2>7 · Contacto</h2>
+<details class="paso"><summary>Paso 1 · Crea contacto.html a partir de apadrinar.html</summary><p>Última copia: lista de datos y aviso. Al final recorre todos los enlaces.</p><p><small>contacto.html</small></p><pre><code>&lt;header class="cabecera"&gt;
+  &lt;h1&gt;Apadrina un burro&lt;/h1&gt;
+  &lt;p class="lema"&gt;Él no te va a juzgar. Tú tampoco a él.&lt;/p&gt;
+  &lt;a class="boton-cabecera" href="apadrinar.html"&gt;Quiero un burro&lt;/a&gt;
+&lt;/header&gt;
+&lt;nav class="menu"&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="index.html"&gt;Presentación&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="burros.html"&gt;Burros&lt;/a&gt;
+      &lt;ul class="submenu"&gt;
+        &lt;li&gt;&lt;a href="burros.html#rebuzno"&gt;Rebuzno&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="burros.html#lola"&gt;Lola Mento&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="burros.html#pancho"&gt;Pancho&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;&lt;a href="apadrinar.html"&gt;Apadrina&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="contacto.html" class="actual"&gt;Contacto&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;
+&lt;main class="contenido"&gt;
+  &lt;section id="contacto"&gt;
+    &lt;h2&gt;¿Dudas? Pregunta, que no muerden&lt;/h2&gt;
+    &lt;ul class="datos"&gt;
+      &lt;li&gt;&lt;strong&gt;Dirección&lt;/strong&gt; Camino de las Zanahorias, km 3&lt;/li&gt;
+      &lt;li&gt;&lt;strong&gt;Teléfono&lt;/strong&gt; 600 000 000&lt;/li&gt;
+      &lt;li&gt;&lt;strong&gt;Correo&lt;/strong&gt; hola@ejemplo.com&lt;/li&gt;
+      &lt;li&gt;&lt;strong&gt;Visitas&lt;/strong&gt; Sábados de 10:00 a 14:00&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;div class="aviso"&gt;Prohibido dar pan a los burros. Lo saben y te lo pedirán.&lt;/div&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+&lt;footer class="pie"&gt;
+  &lt;p&gt;Santuario Orejas Largas · Cuidando burros jubilados desde 2015.&lt;/p&gt;
+  &lt;p class="enlaces"&gt;&lt;a href="#"&gt;Volver arriba&lt;/a&gt; &lt;a href="apadrinar.html"&gt;Apadrina&lt;/a&gt; &lt;a href="contacto.html"&gt;Contacto&lt;/a&gt;&lt;/p&gt;
+  &lt;p class="copy"&gt;© 2026 Santuario Orejas Largas. Ningún burro fue molestado para hacer esta web.&lt;/p&gt;
+&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details><details class="paso"><summary>Paso 2 · Convierte la lista en una ficha de datos</summary><p>Ficha de datos. <code>inline-block</code> permite dar ancho a <code>strong</code>.</p><p><small>css/estilos.css</small></p><pre><code>.datos {
+  list-style: none;
+  padding: 0;
+}
+.datos li {
+  padding: 12px 0;
+  border-bottom: 1px dashed #555555;
+}
+.datos strong {
+  display: inline-block;
+  width: 140px;
+  color: #ffe14d;
+  text-transform: uppercase;
+}</code></pre></details><details class="paso"><summary>Paso 3 · Da al aviso aspecto de cartel</summary><p>El cartel de aviso.</p><p><small>css/estilos.css</small></p><pre><code>.aviso {
+  width: 100%;
+  max-width: 460px;
+  margin-top: 24px;
+  padding: 16px 20px;
+  border: 3px dashed #ff3e7f;
+  color: #ff3e7f;
+  font-weight: bold;
+  text-transform: uppercase;
+}</code></pre></details><details class="paso"><summary>Paso 4 · Comprueba la web completa</summary><p>Comprueba que cada enlace abre su página, que cabecera, menú y pie son iguales en las cuatro, que el submenú lleva a cada ficha sin taparla y que funcionan el botón y los enlaces del pie.</p></details>
+<h2>Código completo</h2>
+<details class="paso"><summary>Ver todos los archivos</summary><p><strong>index.html</strong></p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+&lt;title&gt;Apadrina un burro · Santuario Orejas Largas&lt;/title&gt;
+&lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;display=swap"&gt;
+&lt;link rel="stylesheet" href="css/estilos.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header class="cabecera"&gt;
+  &lt;h1&gt;Apadrina un burro&lt;/h1&gt;
+  &lt;p class="lema"&gt;Él no te va a juzgar. Tú tampoco a él.&lt;/p&gt;
+  &lt;a class="boton-cabecera" href="apadrinar.html"&gt;Quiero un burro&lt;/a&gt;
+&lt;/header&gt;
+&lt;nav class="menu"&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="index.html" class="actual"&gt;Presentación&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="burros.html"&gt;Burros&lt;/a&gt;
+      &lt;ul class="submenu"&gt;
+        &lt;li&gt;&lt;a href="burros.html#rebuzno"&gt;Rebuzno&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="burros.html#lola"&gt;Lola Mento&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="burros.html#pancho"&gt;Pancho&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;&lt;a href="apadrinar.html"&gt;Apadrina&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="contacto.html"&gt;Contacto&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;
+&lt;main class="contenido"&gt;
+  &lt;section id="presentacion"&gt;
+    &lt;h2&gt;Esto va de burros&lt;/h2&gt;
+    &lt;p&gt;En el Santuario Orejas Largas viven burros que ya han trabajado bastante. Ahora su único oficio es comer, dormir y dejarse rascar.&lt;/p&gt;
+    &lt;p&gt;Apadrinar uno cuesta poco y te garantiza &lt;span class="subrayado"&gt;la cara más digna del mundo&lt;/span&gt; mirándote cuando vengas a verlo.&lt;/p&gt;
+    &lt;div class="cifras"&gt;
+      &lt;div class="cifra"&gt;&lt;span class="numero"&gt;37&lt;/span&gt; burros jubilados&lt;/div&gt;
+      &lt;div class="cifra"&gt;&lt;span class="numero"&gt;112&lt;/span&gt; padrinos&lt;/div&gt;
+      &lt;div class="cifra"&gt;&lt;span class="numero"&gt;0&lt;/span&gt; prisas&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+&lt;footer class="pie"&gt;
+  &lt;p&gt;Santuario Orejas Largas · Cuidando burros jubilados desde 2015.&lt;/p&gt;
+  &lt;p class="enlaces"&gt;&lt;a href="#"&gt;Volver arriba&lt;/a&gt; &lt;a href="apadrinar.html"&gt;Apadrina&lt;/a&gt; &lt;a href="contacto.html"&gt;Contacto&lt;/a&gt;&lt;/p&gt;
+  &lt;p class="copy"&gt;© 2026 Santuario Orejas Largas. Ningún burro fue molestado para hacer esta web.&lt;/p&gt;
+&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><p><strong>burros.html</strong></p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+&lt;title&gt;Burros · Apadrina un burro&lt;/title&gt;
+&lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;display=swap"&gt;
+&lt;link rel="stylesheet" href="css/estilos.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header class="cabecera"&gt;
+  &lt;h1&gt;Apadrina un burro&lt;/h1&gt;
+  &lt;p class="lema"&gt;Él no te va a juzgar. Tú tampoco a él.&lt;/p&gt;
+  &lt;a class="boton-cabecera" href="apadrinar.html"&gt;Quiero un burro&lt;/a&gt;
+&lt;/header&gt;
+&lt;nav class="menu"&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="index.html"&gt;Presentación&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="burros.html" class="actual"&gt;Burros&lt;/a&gt;
+      &lt;ul class="submenu"&gt;
+        &lt;li&gt;&lt;a href="burros.html#rebuzno"&gt;Rebuzno&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="burros.html#lola"&gt;Lola Mento&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="burros.html#pancho"&gt;Pancho&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;&lt;a href="apadrinar.html"&gt;Apadrina&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="contacto.html"&gt;Contacto&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;
+&lt;main class="contenido"&gt;
+  &lt;section id="burros"&gt;
+    &lt;h2&gt;Burros que buscan padrino&lt;/h2&gt;
+    &lt;p&gt;Elige con el corazón. O con el estómago: todos aceptan zanahorias.&lt;/p&gt;
+    &lt;div class="burro" id="rebuzno"&gt;
+      &lt;span class="mote"&gt;Gruñón&lt;/span&gt;
+      &lt;img src="img/rebuzno.svg" width="220" height="160" alt="Rebuzno"&gt;
+      &lt;h3&gt;Rebuzno&lt;/h3&gt;
+      &lt;p&gt;Protesta por todo, pero si te vas te echa de menos.&lt;/p&gt;
+      &lt;p class="cuota"&gt;Desde 8 €/mes&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="burro" id="lola"&gt;
+      &lt;span class="mote"&gt;Diva&lt;/span&gt;
+      &lt;img src="img/lola.svg" width="220" height="160" alt="Lola Mento"&gt;
+      &lt;h3&gt;Lola Mento&lt;/h3&gt;
+      &lt;p&gt;Solo posa con gafas de sol. No le preguntes por qué.&lt;/p&gt;
+      &lt;p class="cuota"&gt;Desde 10 €/mes&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="burro" id="pancho"&gt;
+      &lt;span class="mote"&gt;Glotón&lt;/span&gt;
+      &lt;img src="img/pancho.svg" width="220" height="160" alt="Pancho"&gt;
+      &lt;h3&gt;Pancho&lt;/h3&gt;
+      &lt;p&gt;Se comió la gorra de un visitante. Y le gustó.&lt;/p&gt;
+      &lt;p class="cuota"&gt;Desde 6 €/mes&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+&lt;footer class="pie"&gt;
+  &lt;p&gt;Santuario Orejas Largas · Cuidando burros jubilados desde 2015.&lt;/p&gt;
+  &lt;p class="enlaces"&gt;&lt;a href="#"&gt;Volver arriba&lt;/a&gt; &lt;a href="apadrinar.html"&gt;Apadrina&lt;/a&gt; &lt;a href="contacto.html"&gt;Contacto&lt;/a&gt;&lt;/p&gt;
+  &lt;p class="copy"&gt;© 2026 Santuario Orejas Largas. Ningún burro fue molestado para hacer esta web.&lt;/p&gt;
+&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><p><strong>apadrinar.html</strong></p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+&lt;title&gt;Apadrina · Apadrina un burro&lt;/title&gt;
+&lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;display=swap"&gt;
+&lt;link rel="stylesheet" href="css/estilos.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header class="cabecera"&gt;
+  &lt;h1&gt;Apadrina un burro&lt;/h1&gt;
+  &lt;p class="lema"&gt;Él no te va a juzgar. Tú tampoco a él.&lt;/p&gt;
+  &lt;a class="boton-cabecera" href="apadrinar.html"&gt;Quiero un burro&lt;/a&gt;
+&lt;/header&gt;
+&lt;nav class="menu"&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="index.html"&gt;Presentación&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="burros.html"&gt;Burros&lt;/a&gt;
+      &lt;ul class="submenu"&gt;
+        &lt;li&gt;&lt;a href="burros.html#rebuzno"&gt;Rebuzno&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="burros.html#lola"&gt;Lola Mento&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="burros.html#pancho"&gt;Pancho&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;&lt;a href="apadrinar.html" class="actual"&gt;Apadrina&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="contacto.html"&gt;Contacto&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;
+&lt;main class="contenido"&gt;
+  &lt;section id="apadrinar"&gt;
+    &lt;h2&gt;Apadrina (sin papeleo absurdo)&lt;/h2&gt;
+    &lt;form class="formulario" action="#" method="post"&gt;
+      &lt;div class="campo"&gt;&lt;label for="nombre"&gt;Tu nombre&lt;/label&gt;&lt;input type="text" id="nombre" name="nombre" required&gt;&lt;/div&gt;
+      &lt;div class="campo"&gt;&lt;label for="correo"&gt;Tu correo&lt;/label&gt;&lt;input type="email" id="correo" name="correo" required&gt;&lt;/div&gt;
+      &lt;div class="campo"&gt;&lt;label for="burro"&gt;Tu burro&lt;/label&gt;
+        &lt;select id="burro" name="burro"&gt;&lt;option&gt;Rebuzno&lt;/option&gt;&lt;option&gt;Lola Mento&lt;/option&gt;&lt;option&gt;Pancho&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
+      &lt;div class="campo"&gt;&lt;label for="cuota"&gt;Cuota al mes (€)&lt;/label&gt;&lt;input type="number" id="cuota" name="cuota" min="5" value="8"&gt;&lt;/div&gt;
+      &lt;button type="submit"&gt;Lo quiero&lt;/button&gt;
+    &lt;/form&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+&lt;footer class="pie"&gt;
+  &lt;p&gt;Santuario Orejas Largas · Cuidando burros jubilados desde 2015.&lt;/p&gt;
+  &lt;p class="enlaces"&gt;&lt;a href="#"&gt;Volver arriba&lt;/a&gt; &lt;a href="apadrinar.html"&gt;Apadrina&lt;/a&gt; &lt;a href="contacto.html"&gt;Contacto&lt;/a&gt;&lt;/p&gt;
+  &lt;p class="copy"&gt;© 2026 Santuario Orejas Largas. Ningún burro fue molestado para hacer esta web.&lt;/p&gt;
+&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><p><strong>contacto.html</strong></p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+&lt;title&gt;Contacto · Apadrina un burro&lt;/title&gt;
+&lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;display=swap"&gt;
+&lt;link rel="stylesheet" href="css/estilos.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header class="cabecera"&gt;
+  &lt;h1&gt;Apadrina un burro&lt;/h1&gt;
+  &lt;p class="lema"&gt;Él no te va a juzgar. Tú tampoco a él.&lt;/p&gt;
+  &lt;a class="boton-cabecera" href="apadrinar.html"&gt;Quiero un burro&lt;/a&gt;
+&lt;/header&gt;
+&lt;nav class="menu"&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="index.html"&gt;Presentación&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="burros.html"&gt;Burros&lt;/a&gt;
+      &lt;ul class="submenu"&gt;
+        &lt;li&gt;&lt;a href="burros.html#rebuzno"&gt;Rebuzno&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="burros.html#lola"&gt;Lola Mento&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="burros.html#pancho"&gt;Pancho&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;&lt;a href="apadrinar.html"&gt;Apadrina&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="contacto.html" class="actual"&gt;Contacto&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;
+&lt;main class="contenido"&gt;
+  &lt;section id="contacto"&gt;
+    &lt;h2&gt;¿Dudas? Pregunta, que no muerden&lt;/h2&gt;
+    &lt;ul class="datos"&gt;
+      &lt;li&gt;&lt;strong&gt;Dirección&lt;/strong&gt; Camino de las Zanahorias, km 3&lt;/li&gt;
+      &lt;li&gt;&lt;strong&gt;Teléfono&lt;/strong&gt; 600 000 000&lt;/li&gt;
+      &lt;li&gt;&lt;strong&gt;Correo&lt;/strong&gt; hola@ejemplo.com&lt;/li&gt;
+      &lt;li&gt;&lt;strong&gt;Visitas&lt;/strong&gt; Sábados de 10:00 a 14:00&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;div class="aviso"&gt;Prohibido dar pan a los burros. Lo saben y te lo pedirán.&lt;/div&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+&lt;footer class="pie"&gt;
+  &lt;p&gt;Santuario Orejas Largas · Cuidando burros jubilados desde 2015.&lt;/p&gt;
+  &lt;p class="enlaces"&gt;&lt;a href="#"&gt;Volver arriba&lt;/a&gt; &lt;a href="apadrinar.html"&gt;Apadrina&lt;/a&gt; &lt;a href="contacto.html"&gt;Contacto&lt;/a&gt;&lt;/p&gt;
+  &lt;p class="copy"&gt;© 2026 Santuario Orejas Largas. Ningún burro fue molestado para hacer esta web.&lt;/p&gt;
+&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><p><strong>css/estilos.css</strong></p><pre><code>* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background-color: #141414;
+  color: #f5f0e6;
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.contenido { flex: 1; }
+h1, h2, h3 {
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-weight: normal;
+  letter-spacing: 1px;
+}
+.cabecera {
+  background: #3b2a1a url("../img/cabecera.svg") no-repeat center / cover;
+  padding: 90px 20px;
+  text-align: center;
+}
+.cabecera h1 {
+  font-size: 80px;
+  color: #ffe14d;
+  margin: 0;
+  text-shadow: 4px 4px 0 #ff3e7f;
+}
+.lema {
+  font-size: 20px;
+  font-style: italic;
+  margin: 10px 0 24px;
+}
+.boton-cabecera {
+  display: inline-block;
+  padding: 12px 26px;
+  background-color: #ff3e7f;
+  color: #141414;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 3px solid #141414;
+}
+.boton-cabecera:hover { background-color: #ffe14d; }
+
+.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.menu {
+  background-color: #ffe14d;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+nav li { display: inline-block; }
+nav a {
+  display: block;
+  padding: 16px 22px;
+  color: #141414;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+nav a:hover {
+  background-color: #141414;
+  color: #ffe14d;
+}
+nav li { position: relative; }
+.menu .submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 180px;
+  background-color: #141414;
+  text-align: left;
+  z-index: 20;
+}
+nav li:hover .submenu { display: block; }
+.submenu li { display: block; }
+.submenu a { color: #ffe14d; }
+.submenu a:hover {
+  background-color: #ff3e7f;
+  color: #141414;
+}
+nav a.actual {
+  background-color: #141414;
+  color: #ffe14d;
+}
+
+.pie {
+  background-color: #ffe14d;
+  color: #141414;
+  text-align: center;
+  padding: 30px 20px;
+}
+.pie p { margin: 0 0 8px; }
+.pie a {
+  color: #141414;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin: 0 10px;
+}
+.pie a:hover { color: #ff3e7f; }
+.copy {
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+.contenido {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+section { padding: 50px 0; }
+section h2 {
+  font-size: 48px;
+  color: #ffe14d;
+  margin: 0 0 16px;
+}
+p {
+  font-size: 18px;
+  line-height: 1.6;
+}
+.subrayado {
+  background-color: #ff3e7f;
+  color: #141414;
+  padding: 2px 6px;
+}
+.cifra {
+  display: inline-block;
+  width: 30%;
+  margin-right: 2%;
+  padding: 20px;
+  text-align: center;
+  border: 3px solid #ffe14d;
+}
+.numero {
+  display: block;
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-size: 56px;
+  color: #ff3e7f;
+}
+
+.burro {
+  width: 100%;
+  max-width: 600px;
+  margin-bottom: 40px;
+  padding: 20px;
+  background-color: #222222;
+  border: 3px solid #f5f0e6;
+  scroll-margin-top: 70px;
+  position: relative;
+}
+.burro img {
+  max-width: 100%;
+  height: auto;
+  border: 3px solid #ffe14d;
+}
+.mote {
+  position: absolute;
+  top: -14px;
+  right: -10px;
+  background-color: #ff3e7f;
+  color: #141414;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border: 2px solid #141414;
+}
+.burro h3 {
+  font-size: 32px;
+  color: #ffe14d;
+  margin: 10px 0 6px;
+}
+.cuota {
+  color: #ff3e7f;
+  font-weight: bold;
+}
+.burro:hover { border-color: #ff3e7f; }
+
+.formulario {
+  width: 100%;
+  max-width: 560px;
+  padding: 28px;
+  background-color: #222222;
+  border: 3px solid #ffe14d;
+}
+.formulario label {
+  display: block;
+  color: #ffe14d;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+.campo { margin-bottom: 18px; }
+input[type="text"], input[type="email"], input[type="number"], select {
+  width: 100%;
+  padding: 12px;
+  background-color: #141414;
+  color: #f5f0e6;
+  font-size: 16px;
+  border: 2px solid #f5f0e6;
+}
+input:focus, select:focus {
+  border-color: #ff3e7f;
+  outline: none;
+}
+button {
+  background-color: #ff3e7f;
+  color: #141414;
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-size: 26px;
+  letter-spacing: 2px;
+  padding: 12px 34px;
+  border: 3px solid #f5f0e6;
+}
+button:hover { background-color: #ffe14d; }
+
+.datos {
+  list-style: none;
+  padding: 0;
+}
+.datos li {
+  padding: 12px 0;
+  border-bottom: 1px dashed #555555;
+}
+.datos strong {
+  display: inline-block;
+  width: 140px;
+  color: #ffe14d;
+  text-transform: uppercase;
+}
+.aviso {
+  width: 100%;
+  max-width: 460px;
+  margin-top: 24px;
+  padding: 16px 20px;
+  border: 3px dashed #ff3e7f;
+  color: #ff3e7f;
+  font-weight: bold;
+  text-transform: uppercase;
+}</code></pre></details>
+<a class="next" href="index.html">Volver a Lenguaje de Marcas</a></div><script src="../tema.js"></script><script src="../acceso.js"></script><script src="../plegar.js"></script></body></html>

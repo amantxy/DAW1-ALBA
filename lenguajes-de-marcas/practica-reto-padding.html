@@ -1,0 +1,97 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reto 11.2 · Padding: capas</title><style>
+:root{--bg:#f6f3ef;--hoja:#fff;--tinta:#1d1812;--suave:#6a5d50;--linea:#e6dccf;--c:#c2410c;--cs:#fdeee3}
+@media (prefers-color-scheme:dark){:root{--bg:#15110d;--hoja:#1e1812;--tinta:#efe6db;--suave:#b3a493;--linea:#3a2e22;--c:#ff9a55;--cs:#3a2114;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tinta);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hero{background:var(--c);color:#fff;padding:22px 0 20px}@media (prefers-color-scheme:dark){.hero{color:#1f0e04}}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 60px max(16px,env(safe-area-inset-left))}
+.hero .wrap{padding-bottom:0}.hero h1{margin:4px 0 0;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.back{color:inherit;font-weight:600;text-decoration:none;font-size:.92rem;display:inline-block;padding:6px 0}
+nav.toc{background:var(--hoja);border:1px solid var(--linea);border-radius:12px;margin:18px 0;padding:6px 16px}
+nav.toc summary{cursor:pointer;font-weight:700;color:var(--c);padding:10px 0;min-height:44px}
+nav.toc a{display:block;padding:7px 0;color:inherit;text-decoration:none;border-top:1px solid var(--linea)}
+nav.toc a:hover{color:var(--c)}
+h2{color:var(--c);margin:2.2em 0 .4em;padding-top:.4em;border-top:2px solid var(--linea);font-size:1.4rem;scroll-margin-top:8px}
+h3{margin:1.5em 0 .3em;font-size:1.1rem}
+code{background:var(--cs);border-radius:5px;padding:1px 6px;font:.88em ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+pre{background:var(--cs);border:1px solid var(--linea);border-left:4px solid var(--c);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.5}
+pre code{background:none;padding:0;overflow-wrap:normal;white-space:pre}
+.call{background:var(--cs);border:1px dashed var(--c);border-radius:10px;padding:12px 16px;margin:14px 0}
+.tw{overflow-x:auto;margin:12px 0}table{border-collapse:collapse;width:100%;font-size:.95rem;background:var(--hoja)}
+th,td{border:1px solid var(--linea);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--cs)}
+ul{padding-left:1.3em}li{margin:.25em 0}
+a.next{display:inline-block;margin-top:30px;padding:12px 18px;border-radius:10px;background:var(--c);color:#fff;text-decoration:none;font-weight:600}
+@media (prefers-color-scheme:dark){a.next{color:#1f0e04}}
+
+details.paso{background:var(--hoja);border:1px solid var(--linea);border-radius:12px;margin:12px 0;padding:4px 16px}
+details.paso summary{cursor:pointer;font-weight:700;color:var(--c);padding:12px 0;min-height:44px}
+details.paso[open] summary{border-bottom:1px solid var(--linea);margin-bottom:10px}
+details.paso p{margin:.5em 0}
+iframe.demo{width:100%;height:520px;border:1px solid var(--linea);border-radius:12px;background:#fff}
+</style><body><div class="hero"><div class="wrap"><a class="back" href="index.html">← Volver</a><h1>Reto 11.2 · Padding: capas</h1></div></div>
+<div class="wrap">
+<p>Reto 11.2. Primero inténtalo tú: la solución está escondida al final.</p>
+<h2>Lo que tiene que salir</h2>
+<iframe class="demo" src="practicas/reto-padding/index.html" title="Resultado: Padding: capas" loading="lazy"></iframe>
+<p><a href="practicas/reto-padding/index.html">Abrir en otra pestaña</a></p>
+<h2>Qué te piden</h2><ul><li>Cinco cajas una dentro de otra; los anillos salen del <code>padding</code></li><li>Una caja de fichas de 460px en total con tres <code>span</code></li></ul>
+<h2>Cómo abordarlo, paso a paso</h2>
+<details class="paso"><summary>Pista 1 · Anidar</summary><p>Cada <code>div</code> va dentro del anterior.</p></details><details class="paso"><summary>Pista 2 · Valores</summary><p>Cuatro valores: arriba, derecha, abajo, izquierda.</p></details><details class="paso"><summary>Pista 3 · Ancho de las fichas</summary><p>460 − 20 de padding izquierdo − 4 de borde = 436px.</p></details>
+<h2>Solución</h2>
+<div class="call">Ábrela solo cuando lo hayas intentado.</div><details class="paso"><summary>Ver la solución completa</summary><details class="paso"><summary>Antes de empezar: carpetas y archivos</summary><p>La práctica queda con estos archivos. En el HTML la ruta se escribe desde el HTML (<code>img/foto.svg</code>); en el CSS, desde la carpeta <code>css/</code>, hay que subir un nivel (<code>../img/foto.svg</code>).</p><pre><code>css/estilos.css
+index.html</code></pre></details><p><strong>index.html</strong></p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+&lt;title&gt;Capas&lt;/title&gt;
+&lt;link rel="stylesheet" href="css/estilos.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class="capa1"&gt;
+  &lt;div class="capa2"&gt;
+    &lt;div class="capa3"&gt;
+      &lt;div class="capa4"&gt;
+        &lt;div class="centro"&gt;Centro&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="fichas"&gt;
+  &lt;span class="ficha pequena"&gt;Pequeña&lt;/span&gt;
+  &lt;span class="ficha mediana"&gt;Mediana&lt;/span&gt;
+  &lt;span class="ficha grande"&gt;Grande&lt;/span&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><p><strong>css/estilos.css</strong></p><pre><code>body {
+  margin: 0;
+  padding: 30px;
+  background-color: #f1f1f1;
+}
+.capa1 {
+  width: 400px;
+  margin: 0 auto;
+  padding: 30px;
+  background-color: #264653;
+  border-radius: 20px;
+}
+.capa2 { padding: 20px 40px; background-color: #2a9d8f; border-radius: 16px; }
+.capa3 { padding: 10px 20px 30px; background-color: #e9c46a; border-radius: 12px; }
+.capa4 { padding: 5px 15px 25px 35px; background-color: #f4a261; border-radius: 8px; }
+.centro { padding: 12px; background-color: #e76f51; color: #ffffff; border-radius: 4px; }
+.fichas {
+  width: 436px;
+  margin: 30px auto 0;
+  padding: 20px 0 20px 20px;
+  background-color: #ffffff;
+  border: 2px dashed #264653;
+}
+.ficha {
+  background-color: #2a9d8f;
+  color: #ffffff;
+  border-radius: 6px;
+  margin-right: 10px;
+}
+.pequena { padding: 4px 8px; }
+.mediana { padding: 6px 16px; }
+.grande { padding: 8px 28px; }</code></pre></details>
+<a class="next" href="index.html">Volver a Lenguaje de Marcas</a></div><script src="../tema.js"></script><script src="../acceso.js"></script><script src="../plegar.js"></script></body></html>

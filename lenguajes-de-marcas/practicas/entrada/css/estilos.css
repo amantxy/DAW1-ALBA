@@ -1,0 +1,53 @@
+body {
+  margin: 0;
+  background-color: #1b1035;
+  color: #f2e9ff;
+}
+.entrada {
+  width: 380px;
+  margin: 40px auto;
+  background-color: #fff6e5;
+  color: #2b1d3a;
+  border: 3px solid #ff5d8f;
+  border-radius: 18px;
+}
+.cuerpo {
+  padding: 24px 28px;
+  background-image: url("../img/nota.svg");
+  background-repeat: no-repeat;
+  background-position: right top;
+}
+.festival {
+  color: #ff5d8f;
+  margin: 0;
+}
+h1 {
+  margin: 6px 0 12px;
+}
+.fecha, .sala {
+  margin: 4px 0;
+}
+.ubicacion span {
+  background-color: #ffd166;
+  border: 2px solid #2b1d3a;
+  border-radius: 20px;
+  padding: 6px 12px;
+  margin-right: 6px;
+}
+.ubicacion {
+  margin-top: 18px;
+}
+.matriz {
+  background-color: #ffe8f0;
+  border-top: 3px dashed #ff5d8f;
+  padding: 14px 28px 18px;
+  border-radius: 0 0 15px 15px;
+}
+.precio {
+  color: #ff5d8f;
+  margin: 0;
+}
+.codigo {
+  color: #6b5a7a;
+  margin: 4px 0 0;
+}
